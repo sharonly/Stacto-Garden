@@ -1,117 +1,693 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f0ff">
-<meta name="apple-mobile-web-app-title" content="Stacto Garden">
-<title>Stacto Garden · 나만의 작은 동산</title>
-<style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#473966;background:#f7f4ff}*{box-sizing:border-box}html,body{margin:0;min-height:100%;overflow-x:hidden;-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:2px solid #8d73d8;outline-offset:3px}.app{max-width:530px;min-height:100dvh;margin:auto;padding:18px 14px calc(23px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:13px}.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px}.brand{font-weight:900;font-size:20px;letter-spacing:-.04em;color:#8264c9}.brand span{font-size:12px;color:#c7a05e;margin-left:7px;font-weight:800;letter-spacing:.07em}.subtitle{font-size:11px;color:#9c90b4;font-weight:650}.pill{border:1px solid #e5dbf8;color:#8570b4;background:#fff;border-radius:30px;padding:7px 10px;font-size:11px;white-space:nowrap}.stage{background:linear-gradient(180deg,#f0e9ff 0%,#f1edfc 57%,#f8f4e9 100%);border:1px solid #eee7fa;border-radius:26px;position:relative;overflow:hidden;box-shadow:0 10px 35px #6f58a113;isolation:isolate}.stage::before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#fff8e5aa;right:-80px;top:-115px;pointer-events:none}.stagerow{display:flex;justify-content:space-between;align-items:center;padding:15px 16px 0;position:relative;z-index:1}.scene-heading{font-weight:850;font-size:15px;color:#7862ad}.scene-caption{font-size:11px;color:#9689ae;margin-top:3px}.sun{color:#e4b85e;font-size:22px}canvas{display:block;width:100%;height:360px;touch-action:manipulation;cursor:crosshair}.hint{text-align:center;color:#9586ad;font-size:11px;font-weight:600;margin:-3px 10px 15px;min-height:18px}.panel{background:#fff;border:1px solid #eee9f7;border-radius:22px;padding:14px;box-shadow:0 8px 28px #7055ad09}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 11px}.panelhead strong{font-size:14px}.panelhead span{font-size:11px;color:#ada2bd}.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.tool{min-width:0;border:1.5px solid #efebf7;background:#faf8fe;border-radius:13px;padding:9px 2px 8px;display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column;color:#796b97}.tool .em{font-size:21px;height:25px;display:grid;place-items:center}.tool span:last-child{font-size:11px;font-weight:750;white-space:nowrap}.tool.active{background:#eee6ff;color:#7458bd;border-color:#9f86e0;box-shadow:0 0 0 1px #c9b5f0 inset}.levelRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;border-top:1px solid #f1edf8;padding-top:11px}.mode{display:flex;align-items:center;gap:7px;color:#8c7da6;font-size:12px}.mode b{color:#7056b8}.seg{display:flex;gap:7px}.seg button,.mini{border:1px solid #e8defa;border-radius:10px;background:#f4efff;color:#7c61c7;padding:9px 13px;font-weight:800;font-size:13px}.seg button.active{background:#8063ce;color:white;border-color:#8063ce}.bottom{display:flex;align-items:center;justify-content:space-between;gap:9px}.bottom .actions{display:flex;gap:7px}.mini{background:#fff;color:#817197;font-size:12px}.smallnote{font-size:11px;color:#a195b7;line-height:1.6}.message{background:#eaf5e5;color:#668f64;border:1px solid #d4e8cd;padding:10px 13px;border-radius:12px;font-size:12px;font-weight:650;min-height:39px}.guide{font-size:11px;line-height:1.65;color:#9d92ad;padding:0 3px}.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:370px){.app{padding:11px 10px 24px;gap:10px}.panel{padding:11px}.tools{gap:4px}.tool{padding:8px 0}.tool span:last-child{font-size:10px}canvas{height:305px}.stage{border-radius:19px}.brand{font-size:18px}.stagerow{padding:12px 12px 0}}@media(min-width:510px){canvas{height:400px}.app{padding-top:24px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+<!DOCTYPE html>
+<html lang="ko"><head>
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"/>
+<meta name="apple-mobile-web-app-title" content="Stacto"/>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" name="viewport"/><meta content="#f8f6ff" name="theme-color"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="default" name="apple-mobile-web-app-status-bar-style"/><title>Stacto</title><style>
+:root{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;background:#f8f6ff;color:#302b42;font-size:16px}*{box-sizing:border-box}html,body{margin:0;max-width:100%;overflow-x:hidden}button,input,select,textarea{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,[role=button]:focus-visible{outline:2px solid #8c76dc;outline-offset:2px}main{max-width:660px;margin:auto;padding:20px 13px calc(166px + env(safe-area-inset-bottom))}.timeline{display:flex;flex-direction:column;gap:3px}.item{display:flex;align-items:center;gap:8px;min-width:0;min-height:55px}.complete{border:2px solid white;border-radius:50%;width:39px;height:39px;flex:none;font-size:20px;display:grid;place-items:center;box-shadow:0 3px 10px #33244b0b;background:#eee8fa}.complete.done{filter:grayscale(1);opacity:.65}.event{flex:1;min-width:0;display:flex;align-items:center;gap:5px;min-height:54px;padding:5px 6px 5px 9px;border-radius:15px;border-left:3px solid var(--event-color,#bba6ee);background:#fff;box-shadow:0 3px 15px #47305b0a}.event.done{opacity:.7}.event.done .taskname{text-decoration:line-through;color:#928d9b}.bodytap{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:4px;cursor:pointer}.when{color:#938c9f;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.namewrap{display:flex;align-items:baseline;gap:6px;min-width:0}.taskname{font-size:14px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto;max-width:100%}.taskmemo{font-size:10px;color:#aaa4b2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}.controls{display:flex;align-items:center;gap:5px;flex:none}.shift{display:flex;flex-direction:column;gap:2px}.shift button{width:33px;height:23px;border:0;border-radius:7px;background:#eee9fc;color:#7259bd;display:grid;place-items:center;padding:0}.shift button svg{width:14px;height:14px;fill:#735bc4}.shift button:disabled{opacity:.25}.gapline{margin:2px 0 4px 46px;display:flex;align-items:center;gap:7px;font-size:10px;color:#b8b2c2;min-height:21px}.gapline:before{content:'';height:18px;border-left:2px dashed #e4deef;margin-right:4px}.gapline svg{width:12px;height:12px;stroke:#c0bac9;fill:none;stroke-width:1.5}.nowline{display:flex;align-items:center;gap:8px;margin:3px 0 3px 0;color:#6951b2;font-weight:800;font-size:12px}.nowline:after{content:'';height:1px;flex:1;background:#b7a7e4}.empty{background:white;border-radius:17px;text-align:center;padding:34px 14px;color:#9a91a8;font-size:14px;line-height:1.7}.dock{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:9px max(12px,calc((100vw - 660px)/2 + 12px)) calc(9px + env(safe-area-inset-bottom));background:#ffffffef;border-top:1px solid #ece7f4;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}.docktop{display:flex;align-items:center;gap:7px;margin-bottom:6px}.logo{background:#7960d9;color:white;border:0;border-radius:13px;font-size:19px;font-weight:900;width:39px;height:39px;flex:none}.dockdate{flex:1;min-width:0;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.count{font-size:11px;color:#9189a1;white-space:nowrap}.round{border:0;background:#eee8fa;color:#7560bd;width:39px;height:39px;flex:none;border-radius:50%;font-size:19px}.add{border:0;border-radius:50%;width:43px;height:43px;flex:none;background:#775fd8;color:white;font-size:30px;box-shadow:0 4px 14px #775fd84a}.strip{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:2px 0 3px}.strip::-webkit-scrollbar{display:none}.datebtn{border:1px solid transparent;border-radius:12px;background:transparent;flex:0 0 44px;min-height:55px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px 0;color:#5c5769;scroll-snap-align:center}.datebtn .dow{font-size:10px}.datebtn .num{font-size:16px;font-weight:800}.datebtn.sat{color:#367fcf}.datebtn.sun{color:#d65c75}.datebtn.today:not(.selected){background:#f5f0ff;border-color:#b4a3e9}.datebtn.selected{background:#7962d8;color:white}.datebtn.selected.sat{background:#4b85cf}.datebtn.selected.sun{background:#d76180}.datebtn .dot{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:0}.datebtn.today .dot{opacity:1}.overlay{position:fixed;inset:0;z-index:30;background:#25203985;display:none;align-items:flex-end;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}.overlay.open{display:flex}.sheet{width:min(100%,500px);min-width:0;max-height:min(88dvh,780px);background:#fff;border-radius:22px;box-shadow:0 15px 45px #17102540;padding:12px 13px 11px;display:flex;flex-direction:column;overflow:hidden}.grab{width:34px;height:4px;border-radius:5px;background:#dfd9e8;margin:0 auto 10px;flex:none}.sheetbody{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;min-height:0;padding:1px 2px 10px}.sheetfooter{display:flex;gap:7px;padding-top:9px;border-top:1px solid #f0edf6;flex:none}.input,select,textarea{display:block;width:100%;min-width:0;max-width:100%;border:1px solid #e5dfef;border-radius:11px;background:#fbfaff;color:#312a41;font-size:16px;padding:10px 11px;line-height:1.2}.input:focus,select:focus,textarea:focus{outline:2px solid #ac98e9;outline-offset:0}.taskinput{font-weight:750;font-size:17px;margin-bottom:11px}.infoRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.inputicon{position:relative;min-width:0}.inputicon .inico{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:17px;height:17px;pointer-events:none;color:#8a78b6;display:grid;place-items:center;font-size:16px}.inputicon .input,.inputicon select{padding-left:30px;height:44px}.inputicon input[type=date]{font-size:14px;padding-left:28px}.inputicon select{font-size:14px;appearance:none;padding-right:8px}.catdot{display:block;width:13px;height:13px;border-radius:50%;background:#bba6ee}.timeRow{display:flex;align-items:center;gap:5px;margin-top:10px;min-width:0}.timebox{flex:1;min-width:0;position:relative}.timebox .input{height:49px;min-width:0;padding:8px 3px 8px 4px;text-align:center;font-size:14px;letter-spacing:-.04em}.tilde{font-size:14px;color:#93899d}.durationBox{flex:0 0 94px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}.durationLabel{display:flex;align-items:baseline;gap:3px;white-space:nowrap}.durationLabel strong{font-size:16px}.durationLabel small{font-size:10px;color:#8d849e}.durBtns{display:flex;gap:4px}.durBtns button{width:39px;height:30px;border:0;background:#eee9fc;color:#7059bc;border-radius:8px;font-size:20px;font-weight:750;line-height:1}.durBtns button:disabled{opacity:.25}.field{display:block;color:#8c829c;font-size:11px;font-weight:700;margin:12px 0 6px}.colors{display:flex;gap:8px;overflow-x:auto;padding:4px 3px 7px;scrollbar-width:none}.colors button{width:26px;height:26px;flex:0 0 26px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #e1dce9}.colors button.chosen{box-shadow:0 0 0 3px #7b66d9}.icons{display:flex;flex-wrap:wrap;gap:5px}.icons button{width:35px;height:35px;border:1px solid transparent;border-radius:9px;background:#f4f1fa;font-size:19px;padding:0}.icons button.chosen{border-color:#856fda;background:#ebe5fb}.more{border:0;background:#eee9fc;color:#765bc6;border-radius:9px;width:30px;height:30px;font-size:20px}.twofields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.soft,.primary,.danger{border:0;border-radius:11px;padding:11px 13px;font-size:14px;font-weight:700}.soft{background:#f1eef8;color:#75668d}.primary{background:#7861d8;color:white}.danger{background:#fff0f0;color:#c34e63}.grow{flex:1}.smalltitle{font-size:18px;margin:4px 0 12px}.settingbtn{display:block;width:100%;margin:7px 0;text-align:left}.catrow{display:flex;align-items:center;gap:7px;border-bottom:1px solid #f1eef6;padding:7px 0;min-height:51px}.catname{flex:1;min-width:0;font-size:14px}.catrow input[type=color]{width:32px;height:32px;border:0;background:none;padding:0}.catrow .move{display:flex;flex-direction:column;gap:2px}.catrow .move button{width:29px;height:21px;border:0;border-radius:6px;background:#f0eafb;color:#725abf}.catrow .move button:disabled{opacity:.25}.catrow .deletecat{border:0;border-radius:50%;background:#fff1f2;color:#bf6073;width:29px;height:29px;margin-right:8px;font-size:16px}.catadd{display:flex;align-items:center;gap:7px;margin-top:12px}.catadd input[type=text]{flex:1;min-width:0}.palettebtn{width:36px;height:39px;border:0;border-radius:10px;background:#f3efff;font-size:20px}.catadd .pluscat{width:39px;height:39px;border:0;border-radius:10px;background:#7861d8;color:white;font-size:25px}.note{font-size:12px;color:#8d859b;line-height:1.5}.toast{position:fixed;z-index:99;bottom:calc(150px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#302b42;color:#fff;border-radius:11px;padding:9px 12px;font-size:12px;display:none;max-width:90vw;text-align:center}.hidden{display:none!important}#file{display:none}@media(min-width:700px){.overlay{align-items:center}.sheet{max-height:85vh}}@media(max-width:375px){.item{gap:5px}.complete{width:35px;height:35px}.event{padding:4px 4px 4px 7px}.when{font-size:10px}.taskname{font-size:13px}.shift button{width:29px}.durationBox{flex-basis:88px}.durBtns button{width:36px}.inputicon input[type=date]{font-size:12px}}
 
-/* Stacto Garden Compact v2: entire experience fits a short cover display. */
-html,body{width:100%;height:100%;overflow-x:hidden}
-.app{height:100dvh;min-height:0;max-height:100dvh;padding: max(5px,env(safe-area-inset-top)) 9px max(5px,env(safe-area-inset-bottom));gap:6px;overflow:hidden;max-width:720px}
-.top{flex:none;min-height:29px;padding:0 4px;gap:6px}
-.brand{font-size:19px;line-height:1.1}.brand span{font-size:10px;margin-left:5px}
-.pill{padding:5px 10px;font-size:11px}
-.stage{flex:1 1 auto;min-height:135px;display:flex;flex-direction:column;border-radius:19px;box-shadow:none}
-.stage::before{width:135px;height:135px;right:-55px;top:-82px}
-.stagerow{flex:none;padding:9px 13px 0;min-height:29px}.scene-heading{font-size:12px}.scene-caption{display:none}.sun{font-size:14px}
-canvas{flex:1 1 auto;min-height:0;height:0!important;width:100%;cursor:pointer}
-.hint{flex:none;margin:0 6px 5px;min-height:15px;font-size:10px;line-height:1.25}
-.panel{flex:none;padding:7px 8px 8px;border-radius:17px;box-shadow:none}
-.panelhead{display:none}.tools{gap:5px}.tool{border-radius:10px;padding:5px 0 4px;gap:1px;min-height:53px}
-.tool .em{font-size:20px;height:22px}.tool span:last-child{font-size:10px}
-.levelRow{margin-top:6px;padding-top:6px;gap:4px}.mode{font-size:11px}.mode b{font-size:11px}
-.seg{gap:5px}.seg button{padding:5px 9px;border-radius:8px;font-size:11px;min-height:28px}
-.bottom{flex:none;justify-content:flex-end;min-height:30px}.bottom .smallnote{display:none}.bottom .actions{gap:7px}
-.mini{font-size:11px;padding:6px 10px;border-radius:9px;min-height:30px}
-.message,.guide{display:none}
-@media(max-height:620px){.app{gap:4px;padding-left:7px;padding-right:7px}.top{min-height:25px}.brand{font-size:17px}.pill{font-size:10px;padding:4px 8px}.stagerow{padding-top:5px;min-height:23px}.stage{border-radius:16px}.panel{padding:5px 7px 6px}.tool{min-height:45px;padding:3px 0 2px}.tool .em{font-size:17px;height:19px}.tool span:last-child{font-size:9px}.levelRow{margin-top:4px;padding-top:4px}.seg button{min-height:25px;padding:3px 8px}.bottom{min-height:25px}.mini{min-height:25px;padding:3px 8px}.hint{min-height:12px;font-size:9px;margin-bottom:4px}}
-@media(max-height:450px){.scene-heading{font-size:11px}.pill{display:none}.panel{padding:3px 5px 4px}.tool{min-height:39px}.tool .em{font-size:16px;height:17px}.stage{min-height:110px}.bottom{min-height:24px}}
-@media(max-width:350px){.app{padding-left:6px;padding-right:6px}.tools{gap:3px}.tool span:last-child{font-size:9px}.seg button{padding:4px 6px}}
-@media(min-width:510px){.app{padding-top:max(5px,env(safe-area-inset-top))}canvas{height:0!important}}
+/* Builday completion celebration: persistent success state + one-time soft sparkle */
+.brandbar{position:relative;overflow:hidden;background:#8063d5;color:white;border-radius:11px;min-height:24px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;letter-spacing:.02em;margin:0 0 10px 0;transition:background .35s ease;isolation:isolate}
+.brandbar .brandheart{font-size:15px;font-weight:500}.brandbar .brandtext{font-size:16px}.brandbar.achieved{min-height:68px;background:linear-gradient(110deg,#795bd0,#a082e4,#795bd0);flex-direction:column;gap:2px;padding:10px 12px;text-align:center}
+.brandbar .congrats{display:none;font-size:12px;font-weight:650;line-height:1.4}.brandbar.achieved .congrats{display:block}.brandbar .sparkles{display:none;position:absolute;inset:0;pointer-events:none}.brandbar.celebrate .sparkles{display:block}.brandbar .sparkles span{position:absolute;opacity:0;font-size:13px;animation:builday-sparkle 1.45s ease-out forwards}.brandbar .sparkles span:nth-child(1){left:9%;top:35%;animation-delay:0s}.brandbar .sparkles span:nth-child(2){left:24%;top:10%;animation-delay:.17s}.brandbar .sparkles span:nth-child(3){right:12%;top:23%;animation-delay:.09s}.brandbar .sparkles span:nth-child(4){right:24%;bottom:10%;animation-delay:.24s}
+@keyframes builday-sparkle{0%{opacity:0;transform:translateY(9px) scale(.5)}25%{opacity:1;transform:translateY(-4px) scale(1.1)}75%{opacity:.85}100%{opacity:0;transform:translateY(-16px) scale(.8)}}
+@media(prefers-reduced-motion:reduce){.brandbar,.brandbar .sparkles span{animation:none!important;transition:none!important}.brandbar.celebrate .sparkles{display:none}}
+button,[role=button],.dock{touch-action:manipulation}
 
-/* Garden v3: compact, clearer hierarchy, landscape island emphasis */
-.app{max-width:960px;gap:7px;padding: max(7px,env(safe-area-inset-top)) 10px max(7px,env(safe-area-inset-bottom))}
-.top{min-height:39px;padding:0 5px}.brand{font-size:clamp(24px,5.9vw,34px);font-weight:900;letter-spacing:-.055em}.brand span{font-size:clamp(12px,2.6vw,16px);letter-spacing:.09em}.pill{font-size:11px}
-.stage{border-radius:23px;min-height:160px;background:linear-gradient(175deg,#f0e9ff 0%,#f3effc 53%,#fff8e9 100%)}
-.stagerow{padding:10px 15px 0}.scene-heading{font-size:13px}.sun{font-size:19px;color:#efbb60}
-.panel{border-radius:18px}.tool{min-height:54px}.hint{font-size:10px}
-@media (orientation:landscape) and (min-width:580px){
-.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(172px,25%);grid-template-rows:35px minmax(0,1fr) auto;gap:8px;max-width:none;padding:6px 11px;}
-.top{grid-column:1/-1;grid-row:1;min-height:0}.brand{font-size:26px}.brand span{font-size:12px}
-.stage{grid-column:1;grid-row:2/4;min-height:0;border-radius:21px}.stagerow{padding-top:9px}.scene-heading{font-size:14px}
-.panel{grid-column:2;grid-row:2;align-self:end;min-width:0;padding:8px}.tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.tool:last-child{grid-column:1/-1}.tool{min-height:43px;flex-direction:row;padding:4px 2px;gap:3px}.tool .em{font-size:17px;height:auto}.tool span:last-child{font-size:10px}
-.levelRow{flex-direction:column;align-items:stretch;gap:5px}.seg{display:grid;grid-template-columns:1fr 1fr}.seg button{padding:7px 2px}
-.bottom{grid-column:2;grid-row:3;justify-content:stretch}.bottom .actions{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%}.mini{padding:6px 3px;font-size:10px}
+
+/* Builday full refinement */
+html,body{touch-action:manipulation}button,[role="button"],.dock,.dock *, .event,.complete,.sheet,.sheet *{touch-action:manipulation}
+.logo{display:grid;place-items:center}.dockdate{border:0;background:transparent;text-align:left;padding:4px 0;color:inherit;touch-action:manipulation}.countcheck{color:#8b75d0;font-weight:800;font-size:13px;margin-right:-3px}.add{display:grid;place-items:center;line-height:1;padding:0 0 3px}
+.shift button{background:#f7f4ff;color:#9c8bc9}.shift button svg{fill:none;stroke:#a695d1;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.sheet{padding:10px 12px 10px}.grab{margin-bottom:7px}.sheetbody{padding-bottom:5px}.taskinput{margin-bottom:8px}.field{margin:8px 0 4px}.infoRow,.timeRow{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:7px;align-items:stretch}.timeRow{margin-top:7px}.inputicon,.combinedTime,.repeatDate{height:42px;min-width:0;position:relative;border:1px solid #e5dfef;border-radius:11px;background:#fbfaff;display:flex;align-items:center;padding:0 8px;gap:6px;overflow:hidden}.formico{width:16px;height:16px;flex:0 0 16px;stroke:#8266c7;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.dateDisplay{font-size:12px;font-weight:600;white-space:nowrap;letter-spacing:-.035em;min-width:0}.nativePicker{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;z-index:2;font-size:16px;border:0}.catfield .catdot{width:16px;height:16px;flex:0 0 16px}.catfield select{border:0;background:transparent;padding:0;width:100%;min-width:0;height:100%;font-size:13px;appearance:none;outline:none;overflow:hidden;text-overflow:ellipsis}.combinedTime{gap:5px}.timepart{flex:1;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}.timeSep{font-size:12px;color:#a39aaf;flex:none}.durationBox{display:flex;flex-direction:row;gap:3px;align-items:center;justify-content:space-between;min-width:0;height:42px}.durationBox strong{font-size:12px;letter-spacing:-.035em;white-space:nowrap;flex:1;text-align:center}.durationBox button{flex:0 0 29px;width:29px;height:35px;border:0;background:#eee9fc;color:#7059bc;border-radius:9px;font-size:20px;line-height:1;padding:0}.durationBox button:disabled{opacity:.3}
+.colors{gap:7px;padding:3px 3px 5px}.colors button{width:24px;height:24px;flex-basis:24px}.icons{gap:5px}.icons button,.icons .more{width:35px;height:35px;flex:0 0 35px;border-radius:9px}.icons .more{border:1px solid #e3d9fa;background:#eee9fc;color:#765bc6;font-size:22px;line-height:1}.twofields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}.twofields select{height:42px;font-size:13px;padding:8px 7px}.repeatDate{font-size:12px;white-space:nowrap;overflow:hidden}.repeatDate.disabled{opacity:.48;background:#f4f2f7}.repeatDate.disabled input{pointer-events:none}.repeatDate span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.memoArea textarea{min-height:57px;max-height:95px;resize:vertical;font-size:14px;padding:9px 10px}.sheetfooter{padding-top:7px}.sheetbody{scrollbar-width:thin}
+@media(max-width:350px){.sheet{padding-left:9px;padding-right:9px}.infoRow,.timeRow{grid-template-columns:minmax(0,1fr) 109px;gap:5px}.dateDisplay{font-size:11.5px}.formico{width:15px;height:15px;flex-basis:15px}.inputicon,.combinedTime{padding:0 6px;gap:4px}.timepart{font-size:11.5px}.durationBox button{width:28px;flex-basis:28px}}
+
+/* Refined editor: uniform icon gaps and dense, accessible iPhone controls */
+#editOverlay .sheet{width:min(100%,500px)}
+#editOverlay .formico{width:17px;height:17px;flex:0 0 17px;stroke:#8065c7;stroke-width:1.8}
+#editOverlay .inputicon,#editOverlay .combinedTime{gap:10px}
+#editOverlay .dateDisplay,#editOverlay .timepart{font-size:12px;letter-spacing:-.02em}
+#editOverlay .catfield{gap:10px}
+#editOverlay .catfield select{font-size:13px}
+#editOverlay .paletteRow{display:flex;align-items:center;gap:10px;margin-top:11px;min-width:0}
+#editOverlay .colors{flex:1;min-width:0;overflow:visible;display:flex;justify-content:space-between;gap:2px;padding:4px 3px}
+#editOverlay .colors button{width:clamp(17px,5.5vw,25px);height:clamp(17px,5.5vw,25px);flex:0 1 25px;min-width:17px}
+#editOverlay .icons{margin-top:11px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#editOverlay .icons button,#editOverlay .icons .more{width:100%;height:auto;aspect-ratio:1;min-width:0;font-size:clamp(17px,5vw,23px)}
+#editOverlay .repeatRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:12px}
+#editOverlay .repeatControls{display:flex;align-items:center;gap:10px;height:42px;padding:0 9px;border:1px solid #e5dfef;border-radius:11px;background:#fbfaff;min-width:0}
+#editOverlay .repeatBtns{display:flex;gap:4px;flex:1;min-width:0}
+#editOverlay .repeatBtns button{flex:1;min-width:0;height:29px;padding:0;border:0;border-radius:8px;background:#eee9fc;color:#7962bb;font-size:13px;font-weight:750}
+#editOverlay .repeatBtns button.selected{background:#7861d8;color:white}
+#editOverlay .repeatDate{padding:0 8px;gap:0;font-size:12px;justify-content:center}
+#editOverlay .repeatDate span{font-size:12px;letter-spacing:-.03em}
+#editOverlay .memoArea{position:relative;margin-top:12px}
+#editOverlay .memoArea textarea{font-size:16px;line-height:1.3;min-height:58px;max-height:100px;padding:10px 10px 10px 37px}
+#editOverlay .memoIcon{position:absolute;top:11px;left:11px;z-index:1;pointer-events:none}
+#editOverlay input,#editOverlay textarea,#editOverlay select{font-size:16px}
+#editOverlay .dateDisplay,#editOverlay .timepart,#editOverlay .repeatDate span{font-size:12px}
+#editOverlay .catfield select{font-size:13px}
+#editOverlay .iconAction{height:43px;min-width:49px;display:grid;place-items:center;padding:7px 13px}
+#editOverlay .iconAction svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#editOverlay .sheetfooter{gap:7px}
+@media(max-width:360px){#editOverlay .repeatControls{gap:6px;padding:0 6px}#editOverlay .repeatBtns{gap:3px}#editOverlay .repeatDate{font-size:11px;padding:0 4px}#editOverlay .repeatDate span{font-size:11px}#editOverlay .dateDisplay{font-size:11px}}
+
+/* vNext: robust touch, unified compact editor */
+html,body,body *{touch-action:manipulation} .strip,.sheetbody{touch-action:pan-y pan-x pinch-zoom}
+#editOverlay .infoRow,#editOverlay .timeRow,#editOverlay .repeatRow{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:7px}
+#editOverlay .inputicon,#editOverlay .combinedTime,#editOverlay .repeatControls{padding-left:10px;padding-right:7px}
+#editOverlay .paletteRow{padding-left:10px;gap:10px}
+#editOverlay .colors{min-width:0;gap:3px}
+#editOverlay .colors button{width:clamp(16px,4.7vw,24px);height:clamp(16px,4.7vw,24px);min-width:0;flex:0 0 clamp(16px,4.7vw,24px);aspect-ratio:1;border-radius:50%}
+#editOverlay .durationBox{gap:3px;justify-content:space-between}
+#editOverlay .durationBox strong{font-size:clamp(10px,2.8vw,12px);letter-spacing:-.06em;min-width:0}
+#editOverlay .durationBox button{width:clamp(27px,7.6vw,36px);flex:0 0 clamp(27px,7.6vw,36px);height:35px}
+#editOverlay .dateDisplay,#editOverlay .timepart{font-size:clamp(11px,3.2vw,13px)}
+#editOverlay .repeatDate{padding:0 4px}
+#editOverlay .repeatDate span{font-size:clamp(10px,2.8vw,12px);letter-spacing:-.055em}
+#editOverlay .taskTitleWrap{position:relative;margin-bottom:8px}
+#editOverlay .taskTitleWrap .taskinput{margin-bottom:0;padding-right:44px}
+#editOverlay .titlePencil{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;background:transparent;color:#8065c7;display:grid;place-items:center}
+#editOverlay .titlePencil svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gapline .gapTap{display:inline-flex;align-items:center;gap:7px;min-height:30px;max-width:max-content;padding:4px 6px 4px 0;background:none;border:0;color:inherit;font-size:inherit;cursor:pointer;text-align:left}
+.brandbar.type-a{background:#eee8fa;color:#7559b6}.brandbar.type-a .brandheart{color:#9b83cb}.brandbar.type-a.achieved{background:#eee8fa}.brandbar.type-b.achieved{background:#8063d5}.brandbar.type-c.achieved{background:#f5edf9;color:#795bb6}
+.brandbar .variantArt{font-size:22px;line-height:1.1;display:none}.brandbar.achieved .variantArt{display:block}
+.brandbar.type-c .brandtext,.brandbar.type-c .brandheart{display:none}.brandbar.type-c .variantArt{color:#d5a342}
+.brandbar.type-a .brandtext,.brandbar.type-a .brandheart{display:none}
+.brandbar.type-a .congrats,.brandbar.type-c .congrats{color:#8568bd}
+.brandbar.celebrate.type-a .variantArt{animation:softpop 1.25s ease-out}
+.brandbar.celebrate.type-b .brandtext{animation:softpop .8s ease-out}
+.brandbar.celebrate.type-c .variantArt{animation:starwave 1.6s ease-in-out}
+@keyframes softpop{0%{opacity:0;transform:scale(.55)}45%{opacity:1;transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes starwave{0%{opacity:.15;letter-spacing:0}50%{opacity:1;letter-spacing:6px}100%{letter-spacing:2px}}
+@media(prefers-reduced-motion:reduce){.brandbar.celebrate .variantArt,.brandbar.celebrate .brandtext{animation:none!important}}
+.choiceOverlay .sheet{max-width:410px}.choiceOverlay .choiceButtons{display:flex;flex-direction:column;gap:9px}.choiceOverlay .choiceButtons button{min-height:46px;text-align:center}
+@media(max-width:360px){#editOverlay .infoRow,#editOverlay .timeRow,#editOverlay .repeatRow{grid-template-columns:minmax(0,55fr) minmax(0,45fr)}#editOverlay .inputicon,#editOverlay .combinedTime,#editOverlay .repeatControls{gap:5px;padding-left:7px}#editOverlay .dateDisplay,#editOverlay .timepart{font-size:10.8px}#editOverlay .repeatBtns{gap:2px}#editOverlay .repeatBtns button{font-size:12px}}
+
+/* Keyboard-safe dialog geometry and scroll containment */
+html,body{overscroll-behavior:none}
+.overlay{overscroll-behavior:contain;touch-action:manipulation}
+.overlay.open{overflow:hidden}
+.overlay .sheet{min-height:0;max-height:calc(100% - 4px)}
+#editOverlay .sheetbody{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+#editOverlay .memoArea textarea{font-size:16px!important;-webkit-text-size-adjust:100%}
+#editOverlay .sheetfooter{position:relative;z-index:2}
+
+/* iOS Safari: prevent double-tap smart zoom on non-button surfaces.
+   All ordinary controls retain touch-action: manipulation and normal taps. */
+.brandbar,.brandbar *, .gapline,.gapline *{touch-action:manipulation!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* STACTO: palette-first thumb-friendly editor. Shared 55/45 column grid. */
+#editOverlay .sheetbody {display:flex;flex-direction:column;gap:10px;padding-top:3px;padding-bottom:10px;}
+#editOverlay .icons {order:0;margin-top:0;}
+#editOverlay .paletteRow {order:1;margin-top:0;min-height:32px;}
+#editOverlay .titleMemoRow,
+#editOverlay .infoRow,
+#editOverlay .timeRow,
+#editOverlay .repeatRow {display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:7px;margin:0;min-width:0;align-items:stretch;}
+#editOverlay .titleMemoRow {order:2;}
+#editOverlay .infoRow {order:3;}
+#editOverlay .timeRow {order:4;}
+#editOverlay .repeatRow {order:5;}
+#editOverlay .titleMemoRow .taskTitleWrap {margin:0;min-width:0;height:58px;}
+#editOverlay .titleMemoRow .taskinput {width:100%;height:58px;margin:0;font-size:16px;padding-left:12px;padding-right:36px;}
+#editOverlay .titleMemoRow .titlePencil {right:5px;width:27px;height:30px;}
+#editOverlay .titleMemoRow .memoArea {margin:0;min-width:0;height:58px;}
+#editOverlay .titleMemoRow .memoArea textarea {box-sizing:border-box;width:100%;height:58px;min-height:58px;max-height:58px;resize:none;overflow-y:auto;padding:10px 7px 7px 29px;font-size:16px!important;line-height:1.3;}
+#editOverlay .titleMemoRow .memoIcon {top:11px;left:8px;width:16px;height:16px;}
+#editOverlay .titleMemoRow textarea::placeholder {font-size:14px;}
+#editOverlay .colors button {flex-shrink:0;aspect-ratio:1;}
+#editOverlay .repeatControls {min-width:0;}
+#editOverlay .repeatDate {min-width:0;}
+@media(max-width:360px){
+  #editOverlay .sheetbody {gap:8px;}
+  #editOverlay .titleMemoRow .taskinput {padding-left:8px;padding-right:31px;}
+  #editOverlay .titleMemoRow .memoArea textarea {padding-left:25px;}
+  #editOverlay .titleMemoRow .memoIcon {left:6px;width:15px;height:15px;}
 }
-@media (orientation:landscape) and (max-height:410px){.app{grid-template-rows:30px minmax(0,1fr) auto;gap:5px}.tool{min-height:37px}.scene-heading{font-size:12px}.hint{display:none}.brand{font-size:23px}}
-@media (max-width:370px){.brand{font-size:24px}.brand span{font-size:11px}.pill{font-size:10px}.tool{min-height:48px}.top{min-height:34px}}
-</style>
-</head>
-<body>
-<div class="app">
-<header class="top"><div class="brand">Stacto <span>GARDEN ♡</span></div><span class="pill">🌷 나만의 피크닉 동산</span></header>
-<section class="stage" aria-label="작은 입체 동산을 편집하는 게임 화면"><div class="stagerow"><div><div class="scene-heading">작은 동산, 큰 쉼표</div></div></div><canvas id="world" aria-label="원하는 블록을 터치해 꾸미는 동산" role="img"></canvas><div id="hint" class="hint" aria-live="polite">잔디를 쌓고, 물길을 내고, 피크닉을 즐겨봐 ♡</div></section>
-<section class="panel"><div class="tools" role="group" aria-label="꾸미기 도구">
-<button class="tool active" data-tool="raise" aria-pressed="true"><span class="em">🧱</span><span>높이기</span></button>
-<button class="tool" data-tool="flower" aria-pressed="false"><span class="em">🌼</span><span>꽃</span></button>
-<button class="tool" data-tool="tree" aria-pressed="false"><span class="em">🌳</span><span>나무</span></button>
-<button class="tool" data-tool="picnic" aria-pressed="false"><span class="em">🧺</span><span>피크닉</span></button>
-<button class="tool" data-tool="erase" aria-pressed="false"><span class="em">🧽</span><span>정리</span></button>
-</div><div class="levelRow"><div class="mode"><b id="modeLabel">블록 높이기</b></div><div class="seg"><button id="lower" type="button" aria-label="지형 낮게 만들기">− 낮게</button><button id="raise" type="button" class="active" aria-label="지형 높이기">+ 높이기</button></div></div></section>
-<div class="bottom"><div class="actions"><button class="mini" id="undo" type="button">↶ 뒤로</button><button class="mini" id="reset" type="button">처음부터</button></div></div>
-<div id="message" class="message" aria-live="polite">조금 비뚤어도 괜찮아. 내 마음대로 만들어 봐! ♡</div>
-</div>
+
+/* Stacto: keep horizontal gestures inside the planner instead of allowing
+   horizontal page overscroll / browser history navigation where supported. */
+html, body {overscroll-behavior-x:none!important;}
+main, main .timeline {overscroll-behavior-x:none; touch-action:pan-y;}
+
+/* Stacto mascot branding: square-ish brandbar at rest, character only on completion. */
+.logo{padding:0!important;overflow:hidden!important;border-radius:12px!important;background:#b6e879!important;display:grid;place-items:center;box-shadow:0 2px 8px #4d8d4b24}
+.logo .dockMascot{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.brandbar{border-radius:10px!important;min-height:27px}
+.brandbar.achieved{position:relative;min-height:118px;overflow:visible;isolation:isolate;padding:14px 96px 12px 14px;justify-content:center;box-shadow:0 5px 16px #7861bd21;gap:4px;border-radius:13px!important}
+.brandbar.achieved.type-a{background:linear-gradient(135deg,#f0e9fc,#e9dcfa);color:#7557b7}
+.brandbar.achieved.type-b{background:linear-gradient(110deg,#7a5cd1,#a385e2,#8568d5);color:#fff}
+.brandbar.achieved.type-c{background:linear-gradient(125deg,#f5eefa,#ebe2fa);color:#7455b8}
+.brandbar.achieved .brandline{font-size:13px;line-height:1.3}
+.brandbar.achieved .variantArt{display:block;font-size:19px;text-shadow:0 2px 3px #6b469b27;margin-bottom:1px}
+.brandbar.achieved .congrats{font-size:12px;line-height:1.4}
+.brandbar.achieved .mascotStage{display:block}
+.brandbar .mascotStage{display:none;position:absolute;right:9px;bottom:8px;width:78px;height:82px;pointer-events:none;filter:drop-shadow(0 4px 6px #49316b24);z-index:1}
+.brandbar .mascotStage img{display:block;width:100%;height:100%;object-fit:cover;border-radius:17px;box-shadow:0 3px 10px #6552a326}
+.brandbar .mascotStage::before,.brandbar .mascotStage::after{position:absolute;z-index:2;display:block;content:'✦';font-size:16px;color:#ffe47c;text-shadow:0 1px 3px #8e6b403b}
+.brandbar .mascotStage::before{left:-9px;top:1px}.brandbar .mascotStage::after{right:-7px;top:10px;font-size:11px}
+.brandbar.achieved .brandtext,.brandbar.achieved .brandheart{font-size:14px}
+.brandbar.celebrate .mascotStage{animation:mascotEnter .95s cubic-bezier(.19,1.45,.42,1) both}
+.brandbar.celebrate .mascotStage::before{animation:mascotTwinkle 1.4s ease-in-out both}
+.brandbar.celebrate .mascotStage::after{animation:mascotTwinkle 1.1s .3s ease-in-out both}
+.brandbar.celebrate.type-c .variantArt{animation:starwave 1.6s ease-in-out}
+.brandbar.celebrate.type-a .variantArt{animation:softpop 1.25s ease-out}
+@keyframes mascotEnter{0%{opacity:0;transform:translateY(30px) scale(.6) rotate(-8deg)}65%{opacity:1;transform:translateY(-6px) scale(1.05) rotate(3deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@keyframes mascotTwinkle{0%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.35)}100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.brandbar.celebrate .mascotStage,.brandbar.celebrate .mascotStage::before,.brandbar.celebrate .mascotStage::after{animation:none!important}}
+@media(max-width:350px){.brandbar.achieved{padding-right:86px}.brandbar .mascotStage{width:68px;height:72px}}
+
+
+/* Stacto celebration v2: genuinely different playful animated scenes. */
+.brandbar{border-radius:10px!important}
+.brandbar.achieved{height:136px;min-height:136px;display:block;overflow:hidden!important;padding:0!important;border-radius:14px!important;text-align:left;box-shadow:0 6px 16px #5945a01c}
+.brandbar.achieved .variantArt,.brandbar.achieved .brandline,.brandbar.achieved .congrats,.brandbar.achieved .mascotStage,.brandbar.achieved .sparkles{display:none!important}
+.brandbar.achieved.type-a{background:linear-gradient(140deg,#eae1fa,#f5efff)!important;color:#694bb0}
+.brandbar.achieved.type-b{background:linear-gradient(125deg,#775bcc,#a083ea)!important;color:#fff}
+.brandbar.achieved.type-c{background:linear-gradient(135deg,#f8eefa,#ebe0fb)!important;color:#7456bd}
+.stacto-scene{position:relative;height:100%;width:100%;overflow:hidden;isolation:isolate}
+.scene-copy{position:absolute;left:16px;top:21px;width:calc(100% - 130px);display:flex;flex-direction:column;align-items:flex-start;gap:5px;z-index:3;line-height:1.25}
+.scene-title{font-size:17px;font-weight:850;letter-spacing:-.035em;line-height:1.3}
+.scene-caption{font-size:11px;font-weight:650;opacity:.79;line-height:1.3}
+.scene-brand{font-size:10px;font-weight:800;letter-spacing:.04em;opacity:.82}
+.scene-mascot{position:absolute;right:12px;bottom:7px;width:106px;height:106px;object-fit:cover;border-radius:20px;filter:drop-shadow(0 6px 6px #4c2d7730);z-index:3;transform-origin:50% 90%}
+.scene-decoration{position:absolute;pointer-events:none;z-index:2}
+.scene-heart{color:#dc83be;font-size:23px;right:115px;top:24px;filter:drop-shadow(0 3px 2px #8d4da02b)}
+.scene-sun{right:80px;top:4px;color:#f8cc66;font-size:23px}
+.scene-meadow{position:absolute;right:-25px;bottom:-22px;width:170px;height:49px;border-radius:50% 45% 0 0;background:linear-gradient(#b6e990,#8ed66b);opacity:.9}
+.scene-blocks{position:absolute;right:41px;bottom:4px;display:flex;flex-direction:column-reverse;align-items:center;gap:0;z-index:2}
+.scene-block{height:14px;border-radius:5px 5px 4px 4px;box-shadow:0 3px 0 #6650a055;transform-origin:center bottom}
+.scene-block:nth-child(1){background:#f6c96d;width:110px}.scene-block:nth-child(2){background:#a2d4b5;width:95px}.scene-block:nth-child(3){background:#c5b0f5;width:80px}
+.scene-b .scene-mascot{height:91px;width:91px;right:49px;bottom:27px;border-radius:19px}
+.scene-b .scene-title{max-width:150px}
+.scene-stars{position:absolute;left:16px;bottom:13px;display:flex;gap:5px;color:#d3a13b;font-size:22px;z-index:4;filter:drop-shadow(0 1px 1px #826c5c33)}
+.scene-c .scene-copy{top:18px}
+.scene-c .scene-mascot{right:10px;bottom:6px;width:109px;height:109px}
+.scene-c .scene-stars span{transform-origin:center}
+.scene-b .scene-brand{opacity:.95}
+.brandbar.celebrate .scene-a .scene-mascot{animation:rest-pop 1.3s cubic-bezier(.2,1.4,.4,1) both}
+.brandbar.celebrate .scene-a .scene-heart{animation:heart-float 1.8s ease-out both}
+.brandbar.celebrate .scene-a .scene-meadow{animation:meadow-in .7s ease-out both}
+.brandbar.celebrate .scene-b .scene-block:nth-child(1){animation:block-drop .45s 0s backwards}
+.brandbar.celebrate .scene-b .scene-block:nth-child(2){animation:block-drop .45s .22s backwards}
+.brandbar.celebrate .scene-b .scene-block:nth-child(3){animation:block-drop .45s .44s backwards}
+.brandbar.celebrate .scene-b .scene-mascot{animation:mascot-land .8s .72s both}
+.brandbar.celebrate .scene-c .scene-mascot{animation:celebrate-wiggle 1.35s .1s ease-out both}
+.brandbar.celebrate .scene-c .scene-stars span:nth-child(1){animation:star-light .35s .1s backwards}
+.brandbar.celebrate .scene-c .scene-stars span:nth-child(2){animation:star-light .35s .29s backwards}
+.brandbar.celebrate .scene-c .scene-stars span:nth-child(3){animation:star-light .35s .48s backwards}
+.brandbar.celebrate .scene-c .scene-stars span:nth-child(4){animation:star-light .35s .67s backwards}
+.brandbar.celebrate .scene-c .scene-stars span:nth-child(5){animation:star-light .35s .86s backwards}
+@keyframes rest-pop{0%{opacity:0;transform:translateY(42px) scale(.65)}70%{opacity:1;transform:translateY(-5px) scale(1.045)}100%{transform:translateY(0) scale(1)}}
+@keyframes heart-float{0%{opacity:0;transform:translateY(20px) scale(.4)}40%{opacity:1}100%{opacity:1;transform:translateY(-7px) scale(1)}}
+@keyframes meadow-in{from{transform:translateY(35px)}to{transform:translateY(0)}}
+@keyframes block-drop{from{opacity:0;transform:translateY(-80px) rotate(-9deg)}70%{opacity:1;transform:translateY(3px)}to{transform:translateY(0) rotate(0)}}
+@keyframes mascot-land{0%{opacity:0;transform:translateY(-65px) rotate(-15deg) scale(.7)}65%{opacity:1;transform:translateY(6px) rotate(4deg)}100%{transform:translateY(0) rotate(0) scale(1)}}
+@keyframes star-light{0%{opacity:0;transform:scale(.1) rotate(-90deg)}75%{opacity:1;transform:scale(1.35) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes celebrate-wiggle{0%{opacity:0;transform:translateY(35px) rotate(-9deg) scale(.7)}45%{opacity:1;transform:translateY(-8px) rotate(9deg) scale(1.05)}70%{transform:translateY(0) rotate(-5deg)}100%{transform:translateY(0) rotate(0) scale(1)}}
+@media(max-width:355px){.scene-copy{left:12px;width:calc(100% - 119px)}.scene-title{font-size:15px}.scene-caption{font-size:10px}.scene-mascot{width:91px;height:91px}.scene-b .scene-mascot{right:38px}.scene-c .scene-mascot{width:93px;height:93px}}
+@media(prefers-reduced-motion:reduce){.brandbar .stacto-scene *{animation:none!important;transition:none!important}}
+
+/* Stacto celebration v3 — three story-led scenes with transparent vector mascot. */
+.brandbar.achieved{height:154px;min-height:154px;border-radius:13px!important}
+.brandbar.achieved.type-a{background:linear-gradient(127deg,#4f329b 0%,#7960cd 57%,#9576d6 100%)!important;color:white}
+.brandbar.achieved.type-b{background:linear-gradient(130deg,#f4edfd,#e6dbf8)!important;color:#7550ad}
+.brandbar.achieved.type-c{background:linear-gradient(125deg,#7153bb,#9670d8)!important;color:#fff}
+.stacto-scene .scene-copy{left:15px;top:23px;width:calc(100% - 160px);gap:5px;z-index:5}
+.stacto-scene .scene-title{font-size:17px;line-height:1.28;word-break:keep-all}
+.stacto-scene .scene-caption{font-size:10.5px;line-height:1.4}
+.stacto-scene .scene-brand{font-size:11px}
+.scene-visual{position:absolute;right:1px;bottom:0;width:165px;height:154px;pointer-events:none;z-index:2}
+.scene-visual svg{height:100%;width:100%;display:block;overflow:visible;filter:drop-shadow(0 3px 4px #35205e22)}
+.scene-visual .pose{transform-origin:50% 80%}
+.scene-a .scene-nightstar{position:absolute;color:#ffe38b;font-size:17px;text-shadow:0 1px 7px #ffe79980;animation:sceneStarBreath 2.5s ease-in-out infinite alternate}
+.scene-a .nightstar-1{left:58%;top:13%;font-size:20px;animation-delay:.2s}
+.scene-a .nightstar-2{left:77%;top:5%;font-size:13px;animation-delay:1.1s}
+.scene-a .nightstar-3{left:37%;top:67%;font-size:14px;animation-delay:.7s}
+.scene-a .nightstar-4{left:89%;top:55%;font-size:12px;animation-delay:1.5s}
+.scene-a .nightstar-5{left:29%;top:29%;font-size:11px;animation-delay:.35s}
+.scene-b .scene-hill{position:absolute;right:-16px;bottom:-41px;width:188px;height:105px;border-radius:68% 50% 0 0;background:linear-gradient(160deg,#c2e8a0,#80c89a);box-shadow:inset 0 6px 12px #f8ffefaf}
+.scene-b .scene-floating-heart{position:absolute;color:#e48ac2;font-size:20px;text-shadow:0 3px 5px #ad77bb33}
+.scene-b .heart-one{right:149px;top:17px}.scene-b .heart-two{right:10px;top:41px;font-size:15px}.scene-b .heart-three{right:122px;top:65px;font-size:11px}
+.scene-c .scene-tower{position:absolute;right:8px;bottom:6px;width:155px;display:flex;align-items:center;flex-direction:column-reverse;gap:0}
+.scene-c .scene-brick{height:25px;width:100%;border-radius:7px;box-shadow:inset 0 -5px 0 #4f398326,0 3px 4px #39225e28}
+.scene-c .scene-brick:nth-child(1){background:#edc46b;width:154px}
+.scene-c .scene-brick:nth-child(2){background:#9ed5b4;width:140px}
+.scene-c .scene-brick:nth-child(3){background:#c5b4f7;width:126px}
+.scene-c .scene-visual{right:31px;bottom:73px;width:100px;height:82px;z-index:4}
+.scene-c .scene-mini-spark{position:absolute;color:#ffe085;right:15px;top:16px;font-size:21px}
+.scene-b .scene-visual{bottom:12px;right:10px;width:143px;height:131px}
+.scene-a .scene-visual{bottom:0px;right:4px;width:163px;height:147px}
+.brandbar.celebrate .scene-a .sleep-pose{animation:sleepyRise 1s cubic-bezier(.2,1.2,.35,1) both}
+.brandbar.celebrate .scene-a .blanket{animation:blanketTuck 1.15s .2s both}
+.brandbar.celebrate .scene-b .scene-visual{animation:hillBounce 1.15s cubic-bezier(.2,1.3,.4,1) both}
+.brandbar.celebrate .scene-b .scene-hill{animation:hillUp .75s ease-out both}
+.brandbar.celebrate .scene-b .scene-floating-heart{animation:heartRise 1.8s ease-out both}
+.brandbar.celebrate .scene-b .heart-two{animation-delay:.25s}.brandbar.celebrate .scene-b .heart-three{animation-delay:.45s}
+.brandbar.celebrate .scene-c .scene-brick:nth-child(1){animation:brickThud .45s 0s backwards}
+.brandbar.celebrate .scene-c .scene-brick:nth-child(2){animation:brickThud .45s .23s backwards}
+.brandbar.celebrate .scene-c .scene-brick:nth-child(3){animation:brickThud .45s .46s backwards}
+.brandbar.celebrate .scene-c .scene-visual{animation:topLanding .8s .7s backwards}
+.brandbar.celebrate .scene-c .scene-mini-spark{animation:star-light .6s 1.4s backwards}
+@keyframes sceneStarBreath{to{opacity:.45;transform:scale(.8)}}
+@keyframes sleepyRise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blanketTuck{from{transform:translateY(37px)}to{transform:translateY(0)}}
+@keyframes hillUp{from{transform:translateY(70px)}to{transform:translateY(0)}}
+@keyframes hillBounce{0%{opacity:0;transform:translateY(37px) scale(.88)}75%{opacity:1;transform:translateY(-5px) scale(1.03)}100%{transform:translateY(0) scale(1)}}
+@keyframes heartRise{0%{opacity:0;transform:translateY(25px) scale(.35)}55%{opacity:1}100%{opacity:1;transform:translateY(-7px)}}
+@keyframes brickThud{0%{opacity:0;transform:translateY(-110px) rotate(-6deg)}73%{opacity:1;transform:translateY(4px)}100%{transform:translateY(0)}}
+@keyframes topLanding{0%{opacity:0;transform:translateY(-70px) scale(.75)}70%{opacity:1;transform:translateY(5px)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:370px){.stacto-scene .scene-copy{left:12px;width:calc(100% - 145px)}.stacto-scene .scene-title{font-size:15px}.stacto-scene .scene-caption{font-size:10px}.scene-visual{width:148px}.scene-c .scene-tower{right:4px;width:136px}.scene-c .scene-brick:nth-child(1){width:136px}.scene-c .scene-brick:nth-child(2){width:124px}.scene-c .scene-brick:nth-child(3){width:112px}.scene-c .scene-visual{right:22px}}
+@media(prefers-reduced-motion:reduce){.stacto-scene *, .scene-a .scene-nightstar{animation:none!important}}
+
+
+/* 2026-12-09: foldable iPhone responsive/visible-viewport repair. */
+html, body {width:100%;min-width:0;max-width:100%;overflow-x:clip!important;}
+body {min-height:100%;}
+main {width:100%;min-width:0;max-width:660px;overflow-x:clip;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));}
+.timeline,.docktop,.dock,.strip {min-width:0;max-width:100%;}
+.dock {box-sizing:border-box;width:100%;left:0;right:0;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));}
+.docktop,.strip {width:min(100%,636px);margin-left:auto;margin-right:auto;}
+/* An open dialog lives in the currently visible viewport, not the fixed body's scroll coordinates. */
+.overlay {box-sizing:border-box;position:fixed!important;inset:auto!important;top:0;left:0;width:100%;height:100%;max-width:none;min-width:0;display:none;align-items:flex-end;justify-content:center;overflow:hidden;overscroll-behavior:contain;padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right));}
+.overlay.open {display:flex;}
+.overlay .sheet {box-sizing:border-box;position:relative;flex:0 1 500px;width:min(100%,500px);max-width:100%;max-height:100%;min-height:0;overflow:hidden;}
+.overlay .sheetbody {min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;}
+#editOverlay .sheet {max-height:100%;}
+#editOverlay .sheet form {flex:1;min-height:0;}
+#editOverlay .sheetbody {flex:1;min-height:0;}
+/* Do not rely only on a stale layout-viewport media query after folding. */
+@media(max-width:699px){.overlay.open{align-items:flex-end;}.overlay .sheet{max-height:100%;}}
+@media(min-width:700px){main{max-width:min(860px,100%);}.docktop,.strip{width:min(100%,836px);}.overlay.open{align-items:center;}.overlay .sheet{max-height:100%;}}
+@media(max-height:460px){.overlay .sheet{border-radius:15px;padding-top:6px;padding-bottom:6px}.grab{margin-bottom:4px}#editOverlay .sheetbody{gap:6px}}
+body.stacto-dialog-open {overscroll-behavior:none;overflow:hidden!important;}
+/* Prevent horizontal viewport growth caused by long date labels or narrow controls. */
+#editOverlay .titleMemoRow,#editOverlay .infoRow,#editOverlay .timeRow,#editOverlay .repeatRow{min-width:0;max-width:100%;}
+#editOverlay .icons {min-width:0;max-width:100%;}
+
+
+/* Stacto / Garden: two private, self-contained views. */
+.brandbar:not(.achieved){padding-left:76px;padding-right:76px}
+.brandGardenButton{position:absolute;right:5px;top:50%;transform:translateY(-50%);z-index:8;display:flex;align-items:center;justify-content:center;gap:3px;min-height:23px;padding:3px 8px;border:1px solid #ffffff75;border-radius:8px;background:#ffffff26;color:#fff;font-size:11px;line-height:1;font-weight:800;white-space:nowrap;touch-action:manipulation}
+.brandbar.achieved .brandGardenButton{right:8px;top:7px;transform:none;background:#ffffffdc;color:#6c54aa;border-color:#ffffff70}
+.brandbar.achieved .scene-copy{max-width:calc(100% - 150px)}
+#gardenView{display:none;position:fixed;inset:0;width:100%;height:100dvh;height:var(--stacto-garden-height,100dvh);z-index:120;background:#f7f4ff;overflow:hidden;overscroll-behavior:contain}
+#gardenView.is-active{display:block}
+#gardenFrame{display:block;border:0;width:100%;height:100%;background:#f7f4ff}
+body.garden-active{overflow:hidden!important}
+body.garden-active main,body.garden-active .dock{visibility:hidden!important;pointer-events:none!important}
+.stactoGardenToggleRow{display:flex;align-items:center;gap:10px;margin:12px 0 4px;padding:9px 11px;border-radius:11px;background:#f1eef8;color:#75668d;font-size:13px;line-height:1.4}
+.stactoGardenToggleRow input{width:19px;height:19px;accent-color:#7861d8;flex:none}
+@media(max-width:355px){.brandGardenButton{font-size:10px;padding:3px 6px}.brandbar:not(.achieved){padding-left:62px;padding-right:62px}}
+</style></head><body>
+<div id="gardenView" aria-label="Stacto Garden 정원 화면" aria-hidden="true"><iframe id="gardenFrame" title="Stacto Garden" loading="lazy" data-src="./garden/index.html"></iframe></div>
+<main><div class="timeline" id="timeline"></div></main>
+<div class="dock"><div class="docktop"><button aria-label="설정 열기" class="logo" id="settingsLogo"><img class="dockMascot" src="data:image/webp;base64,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" alt="" draggable="false"/></button><button aria-label="오늘로 이동" class="dockdate" id="dockdate" type="button"></button><span aria-hidden="true" class="countcheck">✓</span><span class="count" id="count"></span><button aria-label="일정 추가" class="add" id="add">+</button></div><div aria-label="날짜 선택" class="strip" id="strip"></div></div>
+<div class="overlay" id="editOverlay"><div aria-label="일정 편집" aria-modal="true" class="sheet" role="dialog"><div class="grab"></div><form id="form" style="display:flex;flex-direction:column;min-height:0;overflow:hidden"><div class="sheetbody">
+<div class="icons" id="icons"><button aria-label="아이콘 더 보기" class="more" id="moreIcons" type="button">+</button></div>
+<div class="paletteRow"><svg aria-hidden="true" class="formico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.6-3.2 1.5 1.5 0 0 1 1.2-2.4H18A3 3 0 0 0 21 12a9 9 0 0 0-9-9Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7.5" r=".8"/><circle cx="15" cy="8" r=".8"/><circle cx="17.5" cy="12" r=".8"/></svg><div class="colors" id="colors"></div></div>
+<div class="titleMemoRow"><div class="taskTitleWrap"><input aria-label="일정 제목" class="input taskinput" id="title" maxlength="120" placeholder="무엇을 할까요?" required=""/><button type="button" class="titlePencil" id="focusTitle" aria-label="제목 편집"><svg viewBox="0 0 24 24"><path d="m4 20 4.5-1 11-11a2.2 2.2 0 0 0-3.2-3.2l-11 11L4 20zM14.5 6.5l3 3"/></svg></button></div><div class="memoArea"><svg aria-hidden="true" class="formico memoIcon" viewBox="0 0 24 24"><path d="M8 3h9l4 4v14H4V3h4m9 0v5h4M8 12h9M8 16h9"/></svg><textarea aria-label="메모" id="note" maxlength="500" placeholder="메모 입력 (선택)" rows="2"></textarea></div></div>
+<div class="infoRow"><div class="inputicon datefield"><svg aria-hidden="true" class="formico" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 10h18"></path></svg><span class="dateDisplay" id="dateDisplay"></span><input aria-label="날짜" class="nativePicker" id="date" required="" type="date"/></div><div class="inputicon catfield"><span class="catdot" id="catdot"></span><select aria-label="카테고리" id="cat"></select></div></div>
+<div class="timeRow"><div class="combinedTime"><svg aria-hidden="true" class="formico" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6l4 2"></path></svg><div class="timepart"><span id="startDisplay">14:30</span><input aria-label="시작 시간" class="nativePicker" id="start" required="" step="300" type="time"/></div><span class="timeSep">~</span><div class="timepart"><span id="endDisplay">14:35</span><input aria-label="종료 시간" class="nativePicker" id="end" required="" step="300" type="time"/></div></div><div class="durationBox"><strong id="durValue">5분</strong><button aria-label="소요시간 5분 줄이기" id="durMinus" type="button">−</button><button aria-label="소요시간 5분 늘리기" id="durPlus" type="button">+</button></div></div>
+<div class="repeatRow"><div class="repeatControls"><svg aria-hidden="true" class="formico" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg><div class="repeatBtns" role="group" aria-label="반복 주기"><button type="button" data-repeat="daily" aria-label="매일 반복">D</button><button type="button" data-repeat="weekly" aria-label="매주 반복">W</button><button type="button" data-repeat="monthly" aria-label="매월 반복">M</button></div><input type="hidden" id="repeat" value="none"></div><div class="repeatDate" id="repeatDateBox"><span id="repeatUntilDisplay">2026. 11. 05. 까지</span><input aria-label="반복 종료일" class="nativePicker" id="repeatUntil" type="date"/></div></div></div><div class="sheetfooter"><button aria-label="일정 삭제" class="danger hidden iconAction" id="delete" type="button"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 4h4m-8 3 1 14h10l1-14M10 11v6m4-6v6"/></svg></button><button aria-label="취소하고 돌아가기" class="soft iconAction" id="cancel" type="button"><svg viewBox="0 0 24 24"><path d="M9 10 5 6l4-4M5 6h9a6 6 0 0 1 0 12h-3"/></svg></button><button aria-label="일정 저장" class="primary grow iconAction" type="submit"><svg viewBox="0 0 24 24"><path d="M4 3h14l3 3v15H3V3h1m3 0v7h10V3M7 21v-8h10v8"/></svg></button></div></form></div></div>
+<div class="overlay" id="settingsOverlay"><div class="sheet"><div class="grab"></div><div class="sheetbody"><h2 class="smalltitle">설정</h2><button class="soft settingbtn" id="catsBtn">🎨 카테고리 관리</button><button class="soft settingbtn" id="backup">💾 백업 파일 저장</button><button class="soft settingbtn" id="restore">📂 백업 파일 불러오기</button><label class="stactoGardenToggleRow"><input type="checkbox" id="gardenFoldAuto"/><span>듀오 화면 축소 시 정원 자동 열기 <small>(실험 기능)</small></span></label></div><div class="sheetfooter"><button class="primary grow" data-close="settingsOverlay">닫기</button></div></div></div>
+<div class="overlay" id="catsOverlay"><div class="sheet"><div class="grab"></div><div class="sheetbody"><h2 class="smalltitle">카테고리 관리</h2><div id="catlist"></div><div class="catadd"><input class="input" id="newcat" maxlength="30" placeholder="새 카테고리" type="text"/><input id="newcolor" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none" type="color" value="#bba6ee"/><button aria-label="카테고리 색상 선택" class="palettebtn" id="pickcolor">🎨</button><button aria-label="카테고리 추가" class="pluscat" id="addcat">+</button></div></div><div class="sheetfooter"><button class="primary grow" data-close="catsOverlay">닫기</button></div></div></div>
+<div class="overlay" id="deleteOverlay"><div class="sheet"><div class="grab"></div><div class="sheetbody"><h2 class="smalltitle">일정 삭제</h2><p id="deleteText"></p></div><div class="sheetfooter"><button class="soft grow" data-close="deleteOverlay">취소</button><button class="danger grow" id="confirmDelete">삭제</button></div></div></div>
+<div class="overlay choiceOverlay" id="choiceOverlay"><div class="sheet" role="dialog" aria-modal="true" aria-label="반복 일정 변경 범위"><div class="grab"></div><div class="sheetbody"><h2 class="smalltitle" id="choiceTitle">반복 일정</h2><p class="note" id="choiceDesc"></p><div class="choiceButtons"><button class="primary" type="button" id="choiceSingle">이 일정만</button><button class="danger" type="button" id="choiceFuture">앞으로 모두</button><button class="soft" type="button" id="choiceCancel">취소</button></div></div></div></div>
+<div class="toast" id="toast" role="status"></div><input accept="application/json,.json" id="file" type="file"/>
 <script>
-(()=>{'use strict';
-const N=5, KEY='stacto-garden-prototype-v1';
-const cvs=document.getElementById('world'), ctx=cvs.getContext('2d');
-const $=id=>document.getElementById(id);
-const defaults=()=>Array.from({length:25},(_,i)=>{const x=i%N,y=Math.floor(i/N);const h=(x===2&&y===2)?3:(x>=1&&x<=3&&y>=1&&y<=3)?2:1;const prop=x===2&&y===2?'picnic':x===0&&y===1?'tree':x===4&&y===2?'tree':(x===1&&y===3||x===3&&y===1||x===0&&y===3)?'flower':null;return {h,prop}});
-let tiles=defaults(),history=[],tool='raise',action='raise',geometry=[],hover=-1;
-try{const saved=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(saved)&&saved.length===25&&saved.every(t=>Number.isInteger(t.h)&&t.h>=-2&&t.h<=5&&[null,'flower','tree','picnic'].includes(t.prop)))tiles=saved}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(tiles))}catch{}};
-const rand=(n)=>Math.floor(Math.random()*n);
-let W=390,H=320,tw=65,th=33,bh=16,ox=195,oy=70,dpr=1,last=0;
-function poly(ps,c){ctx.beginPath();ps.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=c;ctx.fill()}
-function line(ps,c,w=2){ctx.beginPath();ps.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke()}
-function ellipse(x,y,rx,ry,c){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
-function circle(x,y,r,c){ellipse(x,y,r,r,c)}
-function rr(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function point(x,y,z=0){return [ox+(x-y)*tw/2,oy+(x+y)*th/2-z*bh]}
-function fit(){const r=cvs.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,2.5);cvs.width=Math.round(W*dpr);cvs.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const landscape=W>H*1.65;tw=Math.max(22,Math.min(landscape?180:92,(W-18)/(N+0.2),(H-22)/(landscape?2.95:3.18)));th=tw*.50;bh=tw*.245;ox=W/2;oy=H-(4*th+bh)-Math.max(7,H*.035);draw(performance.now())}
-function topHeight(t){return t.h>0?t.h-1 : -Math.max(0,-t.h)*.35-.30}
-function drawTile(i,ms){const x=i%5,y=Math.floor(i/5),t=tiles[i], [cx,base]=point(x,y,0);if(t.h>0){for(let k=0;k<t.h;k++){const cy=base-k*bh;const T=[cx,cy-th/2],R=[cx+tw/2,cy],B=[cx,cy+th/2],L=[cx-tw/2,cy];poly([L,B,[B[0],B[1]+bh],[L[0],L[1]+bh]],k%2?'#cbac81':'#d7b98e');poly([B,R,[R[0],R[1]+bh],[B[0],B[1]+bh]],k%2?'#e0c293':'#ebd0a5');poly([T,R,B,L],k===t.h-1?'#b8e39b':'#d7bd92');if(k===t.h-1){poly([[cx,cy-th/2+2],[cx+tw/2-3,cy],[cx,cy+th/2-2],[cx-tw/2+3,cy]],'#a8d88d');line([[cx-tw/2+4,cy],[cx,cy-th/2+4],[cx+tw/2-4,cy]],'#e0f4bf',1.3)}}}
-else {const cy=base+bh*(.32+Math.abs(t.h)*.34);const T=[cx,cy-th/2],R=[cx+tw/2,cy],B=[cx,cy+th/2],L=[cx-tw/2,cy];poly([[cx-tw/2,base],[cx,base+th/2],B,L], '#d5bd96');poly([[cx,base+th/2],[cx+tw/2,base],R,B], '#e8cb9d');poly([T,R,B,L],t.h===0?'#8fd5e5':t.h===-1?'#70bfd9':'#5ca7cf');line([[cx-tw*.21,cy+2],[cx,cy-th*.18],[cx+tw*.19,cy]],'#d9f8ff98',1.8);const f=Math.sin(ms/700+i*1.8)*2;line([[cx-tw*.12,cy+f+th*.12],[cx+tw*.08,cy+f+th*.02]],'#e4faff9c',1.4)}
-const [px,rawPy]=point(x,y,topHeight(t));const py=t.h<=0?base+bh*(.32+Math.abs(t.h)*.34):rawPy;geometry.push({i,center:[px,py],points:[[px,py-th/2],[px+tw/2,py],[px,py+th/2],[px-tw/2,py]]})}
-function flower(x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);line([[0,2],[0,-12]],'#68a26c',2);ellipse(-4,-5,5,2,'#7fbd7d');ellipse(3,-6,5,2,'#9cd78b');for(let a=0;a<7;a++){const p=a*Math.PI*2/7;circle(Math.cos(p)*6,-15+Math.sin(p)*6,4,'#fffdf8')}circle(0,-15,4,'#edc26e');ctx.restore()}
-function tree(x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ellipse(2,4,19,5,'#517f5c33');rr(-3,-26,7,28,3,'#b78c68');ellipse(-11,-31,15,14,'#8fc987');ellipse(12,-31,15,14,'#a0d99a');ellipse(0,-44,17,16,'#bbe6ad');ellipse(-11,-34,8,8,'#cceeb8');ctx.restore()}
-function picnic(x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);poly([[-tw*.29,0],[0,-th*.32],[tw*.29,0],[0,th*.32]],'#a485dc');poly([[-tw*.24,0],[0,-th*.25],[tw*.24,0],[0,th*.25]],'#efe1fc');line([[-tw*.13,0],[0,-th*.15],[tw*.13,0]],'#c3a3e8',2);line([[0,th*.17],[tw*.12,0],[0,-th*.17]],'#ceb5eb',2);ctx.restore()}
-function mascot(x,y,s,act,ms){ctx.save();ctx.translate(x,y);ctx.scale(s,s);const bob=act==='walk'?Math.abs(Math.sin(ms/155))*2:Math.sin(ms/850)*.9;ctx.translate(0,-bob);ellipse(0,2,22,5,'#694a9740');ellipse(0,-17,20,19,'#a181dc');ellipse(-15,-8,7,7,'#b8a0ea');ellipse(15,-8,7,7,'#b8a0ea');circle(-14,-12,3,'#edb0ce');circle(14,-12,3,'#edb0ce');if(act==='sleep'){line([[-10,-18],[-6,-16],[-2,-18]],'#4d356b',2.3);line([[3,-18],[7,-16],[11,-18]],'#4d356b',2.3)}else{circle(-7,-19,2.1,'#4b3464');circle(7,-19,2.1,'#4b3464')}line([[-4,-11],[0,-9],[4,-11]],'#5d417c',2);poly([[-17,-31],[-12,-44],[9,-44],[18,-31]],'#ffe29c');ellipse(0,-31,27,6,'#ffe8b0');line([[-18,-34],[17,-34]],'#906dcc',4);circle(14,-41,3,'#edc27b');if(act==='read'){rr(-18,-9,14,10,2,'#faf2d2');rr(-4,-9,14,10,2,'#f3e5c3');line([[-4,-9],[-4,0]],'#9376ac',1)}if(act==='eat'){poly([[12,-12],[25,-13],[19,-23]],'#e5b677');line([[14,-13],[22,-16]],'#8dbb71',2)}if(act==='sleep'){ctx.font='bold 13px sans-serif';ctx.fillStyle='#a78dd8';ctx.fillText('z',22,-39)}ctx.restore()}
-const walker={x:2,y:2,fromX:2,fromY:2,toX:2,toY:2,started:0,end:0,until:0,act:'sleep'};
-function eligible(){return tiles.map((t,i)=>t.h>0?i:-1).filter(i=>i>=0)}
-function nextWalk(ms){const options=eligible();if(!options.length){walker.act='sleep';walker.until=ms+4000;return}let spot=options[rand(options.length)];const dx=Math.abs(spot%5-walker.x),dy=Math.abs(Math.floor(spot/5)-walker.y);if(options.length>1&&dx+dy===0)spot=options[(options.indexOf(spot)+1)%options.length];walker.fromX=walker.x;walker.fromY=walker.y;walker.toX=spot%5;walker.toY=Math.floor(spot/5);walker.started=ms;walker.end=ms+950+rand(550);walker.act='walk';walker.until=walker.end+2200+rand(3000)}
-function updateWalker(ms){if(ms>walker.until){nextWalk(ms)}if(walker.act==='walk'){const t=Math.min(1,(ms-walker.started)/Math.max(1,walker.end-walker.started));const ease=t*t*(3-2*t);walker.x=walker.fromX+(walker.toX-walker.fromX)*ease;walker.y=walker.fromY+(walker.toY-walker.fromY)*ease;if(t>=1){walker.act=['read','eat','sleep','wave'][rand(4)];walker.until=ms+2400+rand(2300)}}}
-function background(ms){ctx.save();ctx.globalAlpha=.45;ellipse(W*.18,H*.23,Math.min(55,W*.11),13,'#fff');ellipse(W*.81,H*.32,Math.min(43,W*.09),11,'#fff');ctx.globalAlpha=.24;ellipse(W/2,Math.min(H-14,oy+2.1*tw+27),Math.min(W*.42,tw*2.9),Math.max(7,tw*.20),'#9d82b7');ctx.restore();for(let i=0;i<5;i++){circle(W*(.14+i*.18),H*(.13+(i%2)*.1),2,i%2?'#fbdc9a':'#fff')}}
-function draw(ms){ctx.clearRect(0,0,W,H);background(ms);geometry=[];const order=[];for(let i=0;i<25;i++)order.push({i,depth:i%5+Math.floor(i/5)});order.sort((a,b)=>a.depth-b.depth||a.i-b.i);for(const {i} of order){drawTile(i,ms);const t=tiles[i];if(t.h<=0)continue;const [x,y]=point(i%5,Math.floor(i/5),topHeight(t));if(t.prop==='flower')flower(x,y-4,tw/70);if(t.prop==='tree')tree(x,y-5,tw/77);if(t.prop==='picnic')picnic(x,y,1)}
-updateWalker(ms);const ix=Math.min(4,Math.max(0,Math.round(walker.x))),iy=Math.min(4,Math.max(0,Math.round(walker.y)));if(tiles[iy*5+ix].h>0){const z=topHeight(tiles[iy*5+ix]);const [mx,my]=point(walker.x,walker.y,z);mascot(mx,my-4,tw/78,walker.act,ms)}
-if(hover>=0){const g=geometry.find(g=>g.i===hover);if(g){poly(g.points,'#fff9c233');line([...g.points,g.points[0]],'#fce3a6',2)}}}
-function raf(ms){if(ms-last>65){last=ms;draw(ms)}requestAnimationFrame(raf)}
-function inDiamond(px,py,p){const cx=(p[1][0]+p[3][0])/2,cy=(p[0][1]+p[2][1])/2;return Math.abs(px-cx)/(tw/2)+Math.abs(py-cy)/(th/2)<=1.08}
-function hit(x,y){for(let k=geometry.length-1;k>=0;k--)if(inDiamond(x,y,geometry[k].points))return geometry[k].i;return -1}
-const say=t=>$('hint').textContent=t;
-function setTool(next){tool=next;document.querySelectorAll('[data-tool]').forEach(b=>{const selected=b.dataset.tool===tool;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected))});$('modeLabel').textContent=({raise:'지형 '+(action==='raise'?'높이기':'낮게'),flower:'꽃 심기',tree:'나무 놓기',picnic:'돗자리 이어 깔기',erase:'소품 지우기'})[next];say(({raise:'더 낮추면 물이 고여 연못이 돼 💧',flower:'잔디 위에 꽃을 심어봐 🌼',tree:'나무 그늘을 만들어봐 🌳',picnic:'여러 칸에 돗자리를 이어 깔아봐 🧺',erase:'지우고 싶은 소품을 눌러봐'})[next])}
-function apply(i){if(i<0)return;const t=tiles[i];if(tool==='raise'){if(action==='raise'&&t.h>=5){say('동산 꼭대기에 닿았어 ✨');return}if(action==='lower'&&t.h<=-2){say('여기는 이미 깊은 연못이야 💧');return}}else if(tool==='erase'&&!t.prop){say('지울 소품이 없어 ♡');return}else if(t.h<=0&&tool!=='erase'){say('물속에는 놓을 수 없어. 잔디를 높여줘 🌱');return}history.push(JSON.stringify(tiles));if(history.length>35)history.shift();if(tool==='raise'){t.h+=action==='raise'?1:-1;if(t.h<=0)t.prop=null}else if(tool==='erase'){t.prop=null}else{t.prop=tool}save();say(({raise:t.h<=0?'물이 차올라 작은 연못이 생겼어 💧':'블록이 새로운 높이가 됐어 🌿',flower:'꽃이 피었어 🌼',tree:'새로운 그늘이 생겼어 🌳',picnic:'피크닉 자리가 넓어지고 있어 🧺',erase:'다시 꾸밀 수 있어 ♡'})[tool]);}
-cvs.addEventListener('pointerdown',e=>{const r=cvs.getBoundingClientRect();const i=hit(e.clientX-r.left,e.clientY-r.top);if(i<0){say('동산의 블록 윗면을 눌러봐 🌱');return}hover=i;apply(i)});
-document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
-for(const [id,val] of [['lower','lower'],['raise','raise']])$(id).onclick=()=>{action=val;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('active',b.id===id));setTool('raise')};
-$('undo').onclick=()=>{if(!history.length){say('아직 뒤로 갈 작업이 없어 ♡');return}tiles=JSON.parse(history.pop());save();say('직전 상태로 돌아왔어 ↶')};
-$('reset').onclick=()=>{if(!confirm('동산을 처음 모습으로 돌릴까요?'))return;history.push(JSON.stringify(tiles));tiles=defaults();save();say('처음 동산에서 다시 시작해봐 🌼')};
-const ro=new ResizeObserver(fit);ro.observe(cvs);window.addEventListener('orientationchange',()=>setTimeout(fit,150));fit();requestAnimationFrame(raf);
+
+// On some iPhone Safari versions the banner and the unused right-hand side
+// of a gap still trigger smart zoom even with CSS touch-action: manipulation.
+// Cancel ONLY a second quick tap on these noninteractive surfaces; buttons,
+// date pickers and editable fields keep their normal tap/click behavior.
+(function preventPassiveRegionDoubleTapZoom(){
+  let lastTime=0,lastX=0,lastY=0;
+  document.addEventListener('touchend',function(event){
+    if(event.changedTouches.length!==1||event.touches.length!==0)return;
+    const target=event.target;
+    if(!(target instanceof Element))return;
+    const passiveZone=target.closest('.brandbar,.gapline');
+    if(!passiveZone||target.closest('button,a,input,select,textarea,[role="button"]')){
+      lastTime=0;return;
+    }
+    const t=event.changedTouches[0],now=Date.now();
+    if(now-lastTime<380&&Math.abs(t.clientX-lastX)<34&&Math.abs(t.clientY-lastY)<34){
+      event.preventDefault();
+      lastTime=0;
+    }else{lastTime=now;lastX=t.clientX;lastY=t.clientY;}
+  },{passive:false,capture:true});
 })();
-</script>
-</body>
-</html>
+
+'use strict';
+const KEY='builday-v3', CATS={개인:'#bba6ee',학교:'#92bde7',약속:'#f1aebd',생활:'#f0ca8b',기타:'#9bd2b7'}, PALETTE=['#f1a3b2','#ffac89','#f2c478','#a5ce91','#8ebbe9','#bba6ee','#d2a0cc','#78bcb0','#7899c9','#b3abbf'], ICONS=['📋','🎨','📚','💻','🍽️','🚿','💄','👕','🚶','🚗','☕','🐱','🧹','🛒','🎬','🏫','🛌','💊','🏃','🎵','🧺','🚇','🧘','✈️','📞','🎁','✏️','🏠','🧋','🎮','💪','🛁'];
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0'),key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},shiftDay=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return key(d)},days=['일','월','화','수','목','금','토'];
+const minutes=s=>{if(!/^\d\d:\d\d$/.test(s||''))return null;const [h,m]=s.split(':').map(Number);return h*60+m},clock=m=>`${pad(Math.floor(((m%1440)+1440)%1440/60))}:${pad(((m%1440)+1440)%1440%60)}`,duration=m=>m>=60?`${Math.floor(m/60)}시간${m%60?' '+m%60+'분':''}`:`${m}분`;
+function planningDay(d=new Date()){const x=new Date(d);if(x.getHours()<2)x.setDate(x.getDate()-1);return key(x)}
+const celebratedDates=new Set();let pendingCelebration=null;
+let data;try{data=JSON.parse(localStorage.getItem(KEY))}catch{}if(!data||!Array.isArray(data.tasks))data={tasks:[],categories:{...CATS}};data.categories={...CATS,...(data.categories||{})};let selected=planningDay(),editing=null,chosenColor=PALETTE[5],chosenIcon='📋',showAllIcons=false,deleteId=null,toastTimer=null,editorStart=0,editorEnd=5,notificationsSeen=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch{alert('저장할 수 없어요. 브라우저 저장 공간을 확인해 주세요.');return false}}
+function notify(s){const e=$('toast');e.textContent=s;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',2200)}
+// iOS Safari keyboard/VisualViewport stability patch.
+// Freeze the underlying document while a dialog is open. This prevents Safari
+// from scrolling the page behind the modal when the textarea gets focus.
+let pageLockY=null;
+let keyboardRecentlyFocused=false;
+let keyboardDismissedAt=0;
+let choiceOpenTimer=null;
+const pendingClose=new Map();
+function focusIsEditor(){
+  const el=document.activeElement;
+  return !!(el && el.closest?.('#editOverlay') && el.matches('input,textarea,select'));
+}
+function dismissEditorKeyboard(){
+  if(focusIsEditor()){
+    keyboardRecentlyFocused=true;
+    keyboardDismissedAt=Date.now();
+    document.activeElement.blur();
+    return true;
+  }
+  return false;
+}
+// Do not make <body> position:fixed: on a folding display that can retain the
+// old layout viewport and place dialogs completely outside the cover screen.
+function lockPage(){
+  if(pageLockY!==null)return;
+  pageLockY=Math.max(0,window.scrollY||window.pageYOffset||0);
+  document.body.classList.add('stacto-dialog-open');
+  document.documentElement.style.overflow='hidden';
+}
+function unlockPage(){
+  if(pageLockY===null)return;
+  const y=pageLockY;
+  pageLockY=null;
+  document.body.classList.remove('stacto-dialog-open');
+  document.documentElement.style.overflow='';
+  const restore=()=>{
+    if(pageLockY===null&&!document.querySelector('.overlay.open')){
+      window.scrollTo({left:0,top:y,behavior:'instant'});
+    }
+  };
+  requestAnimationFrame(restore);
+  setTimeout(restore,330);
+}
+// Resize and reposition modal to the VISIBLE viewport, not to window.innerHeight.
+// Cover/unfold transitions can update visualViewport ahead of the layout viewport.
+function updateModalViewport(){
+  const vv=window.visualViewport;
+  const width=Math.max(1,Math.round(vv?.width||document.documentElement.clientWidth||window.innerWidth));
+  const height=Math.max(1,Math.round(vv?.height||window.innerHeight));
+  const left=Math.max(0,Math.round(vv?.offsetLeft||0));
+  const top=Math.max(0,Math.round(vv?.offsetTop||0));
+  document.querySelectorAll('.overlay.open').forEach(el=>{
+    el.style.setProperty('left',left+'px','important');
+    el.style.setProperty('top',top+'px','important');
+    el.style.setProperty('width',width+'px','important');
+    el.style.setProperty('height',height+'px','important');
+    el.style.setProperty('bottom','auto','important');
+    el.style.alignItems=width>=700&&height>460?'center':'flex-end';
+    const sheet=el.querySelector('.sheet');
+    if(sheet){
+      sheet.style.maxHeight=Math.max(120,height-16)+'px';
+      sheet.style.maxWidth='100%';
+    }
+  });
+}
+function open(id){
+  const pending=pendingClose.get(id);
+  if(pending){clearTimeout(pending);pendingClose.delete(id)}
+  lockPage();
+  $(id).classList.add('open');
+  updateModalViewport();
+  requestAnimationFrame(updateModalViewport);
+}
+function finishClose(id){
+  const el=$(id);
+  el.classList.remove('open');
+  for(const prop of ['top','bottom','left','width','height'])el.style.removeProperty(prop);
+  el.style.alignItems='';
+  const closedSheet=el.querySelector('.sheet');if(closedSheet){closedSheet.style.maxHeight='';closedSheet.style.maxWidth='';}
+  pendingClose.delete(id);
+  if(id==='choiceOverlay'){
+    // Restore the editor only after the top-level choice sheet is gone.
+    const editor=$('editOverlay');
+    editor.style.visibility='';
+    editor.style.pointerEvents='';
+  }
+  if(!document.querySelector('.overlay.open'))unlockPage();
+  else updateModalViewport();
+}
+function close(id){
+  if(id==='editOverlay' && choiceOpenTimer!==null){clearTimeout(choiceOpenTimer);choiceOpenTimer=null;}
+  if(!$(id).classList.contains('open'))return;
+  const hadFocus=id==='editOverlay'&&dismissEditorKeyboard();
+  // Delay only when the software keyboard is (or was just) on screen.
+  // Otherwise a removed modal can leave the VisualViewport shifted and
+  // cause touch targets to appear above their actual hitboxes.
+  const needsSettle=id==='editOverlay'&&(hadFocus ||
+    (keyboardRecentlyFocused && Date.now()-keyboardDismissedAt<650));
+  if(needsSettle){
+    if(pendingClose.has(id))return;
+    pendingClose.set(id,setTimeout(()=>finishClose(id),300));
+  }else finishClose(id);
+}
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',updateModalViewport,{passive:true});
+  window.visualViewport.addEventListener('scroll',updateModalViewport,{passive:true});
+}
+window.addEventListener('resize',updateModalViewport,{passive:true});
+// VisualViewport and CSS layout viewport may settle at different times while
+// opening/closing the folding screen. Refresh after every stage of the transition.
+let duoResizeTimer=null;
+function onDuoViewportChange(){
+  updateModalViewport();
+  requestAnimationFrame(updateModalViewport);
+  clearTimeout(duoResizeTimer);
+  duoResizeTimer=setTimeout(()=>{
+    updateModalViewport();
+    if(!document.querySelector('.overlay.open')){
+      // Date strip measurements depend on width; recenter after unfolding.
+      buildStrip();
+      if(window.scrollX)window.scrollTo(window.scrollX*0,window.scrollY);
+    }
+  },260);
+}
+window.addEventListener('orientationchange',onDuoViewportChange,{passive:true});
+window.addEventListener('pageshow',onDuoViewportChange,{passive:true});
+window.addEventListener('resize',onDuoViewportChange,{passive:true});
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',onDuoViewportChange,{passive:true});
+  window.visualViewport.addEventListener('scroll',onDuoViewportChange,{passive:true});
+}
+
+document.getElementById('editOverlay').addEventListener('focusin',e=>{
+  if(e.target.matches('input,textarea,select'))keyboardRecentlyFocused=true;
+});
+// Blurring on pointerdown allows the keyboard to start closing before a
+// save/cancel/delete click or backdrop dismissal is processed.
+document.getElementById('editOverlay').addEventListener('pointerdown',e=>{
+  if(e.target.closest('.sheetfooter') || e.target.id==='editOverlay')dismissEditorKeyboard();
+},true);
+
+// Close only after the backdrop receives the complete click. Closing on
+// pointerdown lets the following pointerup/click hit a timeline control below.
+document.querySelectorAll('.overlay').forEach(el=>{
+  el.addEventListener('click',e=>{
+    if(e.target!==el)return;
+    e.preventDefault();
+    e.stopPropagation();
+    close(el.id);
+  });
+});document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));
+function occurs(t,day){if(!t?.date||day<t.date||(t.repeatUntil&&t.repeat!=='none'&&day>t.repeatUntil))return false;if(t.repeat==='daily')return true;if(t.repeat==='weekly'){const diff=Math.round((parse(day)-parse(t.date))/86400000);return diff%7===0}if(t.repeat==='monthly'){const start=parse(t.date),current=parse(day);const months=(current.getFullYear()-start.getFullYear())*12+current.getMonth()-start.getMonth();if(months<0)return false;const last=new Date(current.getFullYear(),current.getMonth()+1,0).getDate();return current.getDate()===Math.min(start.getDate(),last)}return t.date===day}
+function list(day=selected){return data.tasks.filter(t=>occurs(t,day)&&!(t.excluded||[]).includes(day)).map(t=>{const override=t.overrides?.[day];return override?{...t,...override,id:t.id,__baseId:t.id,__occDate:day,done:t.done}:{...t,__baseId:t.id,__occDate:day}}).sort((a,b)=>(a.allDay?-1:0)-(b.allDay?-1:0)||((a.start??9999)-(b.start??9999))||((a.created||0)-(b.created||0)))}
+function updateTask(t){const i=data.tasks.findIndex(x=>x.id===t.id);if(i>=0)data.tasks[i]=t;save();render(false)}
+function dateLabel(s){const d=parse(s);return `${d.getMonth()+1}월 ${d.getDate()}일 ${days[d.getDay()]}요일`}
+function buildStrip(){const strip=$('strip');strip.replaceChildren();for(let n=-45;n<=45;n++){const date=shiftDay(selected,n),d=parse(date),b=document.createElement('button');b.className='datebtn'+(d.getDay()===0?' sun':d.getDay()===6?' sat':'')+(date===selected?' selected':'')+(date===planningDay()?' today':'');b.dataset.date=date;b.innerHTML=`<span class="dow">${days[d.getDay()]}</span><span class="num">${d.getDate()}</span><span class="dot"></span>`;b.onclick=()=>{selected=date;render(true)};strip.append(b)}requestAnimationFrame(()=>{const b=strip.querySelector('.selected');if(b)strip.scrollLeft=b.offsetLeft-strip.offsetLeft-strip.clientWidth/2+b.clientWidth/2})}
+const svg=(name)=>{const shapes={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',coffee:'<path d="M4 7h13v7a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V7zM17 8h2a3 3 0 0 1 0 6h-2M3 22h16"/>',leaf:'<path d="M20 4C10 4 4 8 4 15a5 5 0 0 0 5 5c7 0 11-6 11-16ZM4 20c4-6 8-9 13-11"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0M8 9h.01M16 9h.01"/>',up:'<path d="m5 15 7-7 7 7"/>',down:'<path d="m5 9 7 7 7-7"/>'};return `<svg viewBox="0 0 24 24" aria-hidden="true">${shapes[name]}</svg>`};
+function currentMinutes(){const n=new Date();return n.getHours()<2?1440+n.getHours()*60+n.getMinutes():n.getHours()*60+n.getMinutes()}
+
+// The celebration mascot is inline vector art, independent of any external PNG.
+// Scene A sleeps under a blanket; B sits on a hill; C rests on stacked blocks.
+function celebrationMascot(kind){
+  const sleep=kind==='a';
+  const face=sleep?'<path d="M60 66q7 -6 14 0M92 66q7 -6 14 0" fill="none" stroke="#39215d" stroke-width="4" stroke-linecap="round"/><path d="M79 80q5 5 10 0" fill="none" stroke="#39215d" stroke-width="3.5" stroke-linecap="round"/><text x="115" y="48" fill="#fff0a8" font-size="18" font-weight="bold">z</text>':'<path d="M60 66q7 -9 14 0M92 66q7 -9 14 0" fill="none" stroke="#39215d" stroke-width="4" stroke-linecap="round"/><path d="M77 78q7 10 15 0" fill="none" stroke="#39215d" stroke-width="4" stroke-linecap="round"/>';
+  const hat=sleep?'':`<path d="M50 42Q66 7 94 17Q111 22 121 44Z" fill="url(#stHat)"/><path d="M50 38Q83 19 113 36" stroke="#8052c7" stroke-width="7" fill="none"/><path d="M38 49Q75 28 126 41Q133 50 124 55Q75 44 41 62Q31 61 38 49Z" fill="url(#stHat)"/>`;
+  const blanket=sleep?'<path class="blanket" d="M36 91Q58 82 83 90Q110 81 132 93L135 111Q84 123 37 110Z" fill="url(#stBlanket)"/><path class="blanket" d="M41 91Q81 101 130 92" stroke="#e9d9ff" stroke-width="3" fill="none"/>':'';
+  return `<svg viewBox="0 0 165 125" role="img" aria-label="${sleep?'포근히 잠든':'활짝 웃는'} 보라색 캐릭터" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="stBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efd3ff"/><stop offset="1" stop-color="#9761db"/></linearGradient><linearGradient id="stHat" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff7c8"/><stop offset="1" stop-color="#f6bb53"/></linearGradient><linearGradient id="stBlanket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9a5ef"/><stop offset="1" stop-color="#8356c9"/></linearGradient></defs><g class="pose ${sleep?'sleep-pose':''}"><path d="M35 82C34 45 56 34 85 35C116 34 133 55 134 83Q133 107 87 108Q38 108 35 82Z" fill="url(#stBody)"/>${hat}<circle cx="58" cy="78" r="8" fill="#f7a7cf"/><circle cx="109" cy="78" r="8" fill="#f7a7cf"/>${face}${blanket}<ellipse cx="44" cy="103" rx="15" ry="11" fill="#c9a1ef"/><ellipse cx="124" cy="103" rx="15" ry="11" fill="#c9a1ef"/></g></svg>`;
+}
+function celebrationScene(kind,allCount){
+  const copy=kind==='a'?['잘 자요, 오늘도 ♡','모든 일정을 마쳤어요 · 포근한 밤']:kind==='b'?['수고했어요 ♡','오늘의 언덕에 올라왔어요']:['차곡차곡, 하루 완성!','블록을 모두 쌓았어요 · '+allCount+'/'+allCount];
+  const extras=kind==='a'?'<span class="scene-nightstar nightstar-1">★</span><span class="scene-nightstar nightstar-2">✦</span><span class="scene-nightstar nightstar-3">✧</span><span class="scene-nightstar nightstar-4">★</span><span class="scene-nightstar nightstar-5">✧</span>':kind==='b'?'<div class="scene-hill"></div><span class="scene-floating-heart heart-one">♥</span><span class="scene-floating-heart heart-two">♥</span><span class="scene-floating-heart heart-three">♥</span>':'<div class="scene-tower"><div class="scene-brick"></div><div class="scene-brick"></div><div class="scene-brick"></div></div><span class="scene-mini-spark">✦</span>';
+  return `<div class="stacto-scene scene-${kind}" aria-label="${copy[0]}"><div class="scene-copy"><span class="scene-brand">Stacto ♡</span><strong class="scene-title">${copy[0]}</strong><span class="scene-caption">${copy[1]}</span></div>${extras}<div class="scene-visual">${celebrationMascot(kind)}</div></div>`;
+}
+
+function render(rebuildStrip=true){$('dockdate').textContent=dateLabel(selected);const items=list();$('count').textContent=`${items.filter(t=>!!t.done?.[selected]).length}/${items.length}`;const tl=$('timeline');tl.replaceChildren();{const allDone=items.length>0&&items.every(t=>!!t.done?.[selected]);const kind=allDone?(data.celebrations?.[selected]||'b'):'b';const brand=document.createElement('div');brand.className='brandbar type-'+kind+(allDone?' achieved':'')+(allDone&&pendingCelebration===selected?' celebrate':'');brand.setAttribute('role','status');brand.setAttribute('aria-live','polite');const countDone=items.length;const mascotSrc=document.querySelector('#settingsLogo .dockMascot')?.src||'';
+const sceneText=kind==='a'?['수고했어요 ♡','이제 편히 쉬어도 좋아요']:kind==='b'?['차곡차곡, 하루 완성!','오늘의 블록을 다 쌓았어요']:['오늘도 반짝!','모든 일정 완료 · '+countDone+'/'+countDone];
+const sceneKind=kind==='a'?'a':kind==='c'?'c':'b';
+brand.innerHTML=allDone?celebrationScene(sceneKind,countDone):'<div class="brandline"><span class="brandtext">Stacto</span> <span class="brandheart">♡</span></div>' ;const gardenLink=document.createElement('button');gardenLink.className='brandGardenButton';gardenLink.type='button';gardenLink.textContent='🌱 정원';gardenLink.setAttribute('aria-label','Stacto Garden 열기 · 일정을 숨깁니다');gardenLink.onclick=(event)=>{event.stopPropagation();openGarden()};brand.append(gardenLink);tl.append(brand);if(pendingCelebration===selected){pendingCelebration=null;setTimeout(()=>brand.classList.remove('celebrate'),1900)}}if(!items.length){const e=document.createElement('div');e.className='empty';e.textContent='아직 일정이 없어요.\n아래 + 버튼으로 첫 일정을 만들어 보세요!';e.style.whiteSpace='pre-line';tl.append(e)}let prevEnd=null,nowShown=false;const isToday=selected===planningDay(),now=currentMinutes();
+function insertNow(){const e=document.createElement('div');e.className='nowline';e.textContent=clock(now);tl.append(e);nowShown=true}
+for(const t of items){if(!t.allDay){if(isToday&&!nowShown&&now<=t.start&&(!items.some(x=>!x.allDay&&x.start<now&&x.end>now)))insertNow();if(prevEnd!==null&&t.start>prevEnd){const g=document.createElement('div');g.className='gapline';const delta=t.start-prevEnd,icon=delta<=5?'clock':delta<=15?'coffee':delta<=30?'leaf':'smile';const tap=document.createElement('button');tap.type='button';tap.className='gapTap';tap.innerHTML=svg(icon);const span=document.createElement('span');span.textContent=duration(delta)+(delta>=60?'의 휴식':delta>=30?'의 쉼':'의 여유');tap.append(span);tap.setAttribute('aria-label',span.textContent+'에 일정 추가');const gapStart=prevEnd,gapEnd=t.start;tap.onclick=()=>{let start=gapStart;if(isToday&&gapStart<now)start=Math.ceil(now/10)*10;if(start+5>gapEnd){notify('이 구간에는 새 일정을 넣을 시간이 없어요');return}openEditor(null,{start,date:selected})};g.append(tap);tl.append(g)}if(isToday&&!nowShown&&now>=t.start&&now<t.end)insertNow()}
+const row=document.createElement('div');row.className='item';const done=!!t.done?.[selected],ic=document.createElement('button');ic.className='complete'+(done?' done':'');ic.style.background=done?'#e7e7e9':(t.color||'#e9e2ff')+'35';ic.textContent=t.icon||'📋';ic.setAttribute('aria-label',done?'완료 취소':'완료 표시');ic.onclick=()=>{const wasAllDone=items.length>0&&items.every(x=>!!x.done?.[selected]);t.done??={};t.done[selected]?delete t.done[selected]:t.done[selected]=true;const nowAllDone=items.length>0&&items.every(x=>!!x.done?.[selected]);if(!nowAllDone)celebratedDates.delete(selected);if(!wasAllDone&&nowAllDone){data.celebrations??={};if(!data.celebrations[selected])data.celebrations[selected]=['a','b','c'][Math.floor(Math.random()*3)];pendingCelebration=selected;celebratedDates.add(selected)}updateTask(t)};
+const card=document.createElement('div');card.className='event'+(done?' done':'');card.style.setProperty('--event-color',t.color||'#bba6ee');const body=document.createElement('div');body.className='bodytap';body.setAttribute('role','button');body.tabIndex=0;body.setAttribute('aria-label',t.title+' 수정');body.onclick=()=>openEditor(t);body.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEditor(t)}};const when=document.createElement('div');when.className='when';when.textContent=t.allDay?'시간 미지정':`${clock(t.start)} ~ ${clock(t.end)} (${duration(t.end-t.start)})`;const wrap=document.createElement('div');wrap.className='namewrap';const name=document.createElement('span');name.className='taskname';name.textContent=t.title;wrap.append(name);if(t.note){const memo=document.createElement('span');memo.className='taskmemo';memo.textContent=t.note;wrap.append(memo)}body.append(when,wrap);
+const ctr=document.createElement('div');ctr.className='controls';const shift=document.createElement('div');shift.className='shift';for(const [delta,symbol,desc] of [[-5,'up','5분 앞당기기'],[5,'down','5분 미루기']]){const b=document.createElement('button');b.innerHTML=svg(symbol);b.setAttribute('aria-label',desc);b.disabled=t.allDay||t.start+delta<0||t.end+delta>1560;b.onclick=()=>{t.start+=delta;t.end+=delta;updateTask(t)};shift.append(b)}ctr.append(shift);card.append(body,ctr);row.append(ic,card);tl.append(row);
+let timer=null,held=false,px=0,py=0;row.addEventListener('touchstart',e=>{if(e.target.closest('button'))return;held=false;px=e.touches[0].clientX;py=e.touches[0].clientY;timer=setTimeout(()=>{held=true;requestDelete(t);navigator.vibrate?.(15)},650)},{passive:true});row.addEventListener('touchmove',e=>{if(Math.abs(e.touches[0].clientX-px)>10||Math.abs(e.touches[0].clientY-py)>10)clearTimeout(timer)},{passive:true});row.addEventListener('touchend',()=>clearTimeout(timer));row.addEventListener('touchcancel',()=>clearTimeout(timer));body.addEventListener('contextmenu',e=>{e.preventDefault();requestDelete(t)});body.addEventListener('click',e=>{if(held){e.stopImmediatePropagation();held=false}},true);if(!t.allDay)prevEnd=prevEnd===null?t.end:Math.max(prevEnd,t.end)}if(isToday&&!nowShown)insertNow();if(rebuildStrip)buildStrip()}
+function catsSelect(){const el=$('cat');el.replaceChildren();for(const c of Object.keys(data.categories)){const o=document.createElement('option');o.value=c;o.textContent=c;el.append(o)}}
+function choices(){const el=$('colors');el.replaceChildren();for(const c of PALETTE){const b=document.createElement('button');b.type='button';b.style.background=c;b.className=c===chosenColor?'chosen':'';b.setAttribute('aria-label','색상 '+c);b.onclick=()=>{chosenColor=c;choices()};el.append(b)}const box=$('icons'),moreButton=$('moreIcons');box.replaceChildren();const visible=showAllIcons?[...ICONS]:ICONS.slice(0,15);if(!visible.includes(chosenIcon)){if(!showAllIcons)visible[14]=chosenIcon;else visible.push(chosenIcon)}for(const i of visible){const b=document.createElement('button');b.type='button';b.textContent=i;b.className=i===chosenIcon?'chosen':'';b.onclick=()=>{chosenIcon=i;choices()};box.append(b)}box.append(moreButton);moreButton.textContent=showAllIcons?'−':'+';moreButton.setAttribute('aria-label',showAllIcons?'아이콘 접기':'아이콘 더 보기')}
+function defaultStart(){const existing=list(selected).filter(t=>!t.allDay);if(existing.length){const last=[...existing].sort((a,b)=>(b.created||0)-(a.created||0))[0];return Math.min(last.end,1555)}if(selected===planningDay()){const now=new Date();let m=now.getHours()*60+now.getMinutes();if(m<120)m+=1440;return Math.min(Math.floor(m/60+1)*60,1555)}return 540}
+function updateDuration(){const d=editorEnd-editorStart;$('durValue').textContent=duration(Math.max(0,d));$('durMinus').disabled=d<=5;$('durPlus').disabled=editorEnd+5>1560}
+function setTimeInputs(){ $('start').value=clock(editorStart);$('end').value=clock(editorEnd);$('startDisplay').textContent=clock(editorStart);$('endDisplay').textContent=clock(editorEnd);updateDuration()}
+function parseRelative(s,anchor){let n=minutes(s);if(n===null)return null;if(anchor>=1440&&n<120)n+=1440;return n}
+function displayDate(s){if(!s)return '날짜 선택';const d=parse(s);return `${d.getFullYear()}. ${pad(d.getMonth()+1)}. ${pad(d.getDate())}. (${days[d.getDay()]})`}function displayUntil(s){if(!s)return '날짜 선택';const d=parse(s);return `${d.getFullYear()}. ${pad(d.getMonth()+1)}. ${pad(d.getDate())}.`}function updateDateLabels(){$('dateDisplay').textContent=displayDate($('date').value);$('repeatUntilDisplay').textContent=displayUntil($('repeatUntil').value)+' 까지'}function syncRepeat(){document.querySelectorAll('[data-repeat]').forEach(b=>{const active=b.dataset.repeat===$('repeat').value;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))});const enabled=$('repeat').value!=='none';$('repeatDateBox').classList.toggle('disabled',!enabled);$('repeatUntil').disabled=!enabled;$('repeatUntil').min=$('date').value||selected; if($('repeatUntil').value&&$('repeatUntil').value<$('repeatUntil').min)$('repeatUntil').value='';updateDateLabels()}$('date').addEventListener('change',syncRepeat);$('repeatUntil').addEventListener('change',updateDateLabels);document.querySelectorAll('[data-repeat]').forEach(b=>b.addEventListener('click',()=>{$('repeat').value=$('repeat').value===b.dataset.repeat?'none':b.dataset.repeat;syncRepeat()}));function openEditor(t=null,preset=null){editing=t?.id||null;editingOccurrence=t?.__occDate||null;catsSelect();$('title').value=t?.title||'';$('date').value=t?.__occDate||t?.date||preset?.date||selected;$('cat').value=t&&data.categories[t.category]?t.category:'개인';$('catdot').style.background=data.categories[$('cat').value];editorStart=t&&!t.allDay?t.start:(preset?.start??defaultStart());editorEnd=t&&!t.allDay?t.end:editorStart+5;if(editorEnd>1560){editorStart=1555;editorEnd=1560}setTimeInputs();$('repeat').value=t?.repeat||'none';$('repeatUntil').value=t?.repeatUntil||'';syncRepeat();$('note').value=t?.note||'';chosenColor=t?.color||data.categories[$('cat').value];chosenIcon=t?.icon||'📋';showAllIcons=false;choices();$('delete').classList.toggle('hidden',!t);open('editOverlay')}
+$('start').addEventListener('change',()=>{const n=parseRelative($('start').value,editorStart);if(n===null)return;editorStart=n;editorEnd=n+5;if(editorEnd>1560){editorStart=1555;editorEnd=1560}setTimeInputs()});
+$('end').addEventListener('change',()=>{let n=parseRelative($('end').value,editorStart);if(n===null)return;if(n<=editorStart)n+=1440;editorEnd=n;setTimeInputs()});
+$('durMinus').onclick=()=>{if(editorEnd-editorStart>5){editorEnd-=5;setTimeInputs()}};$('durPlus').onclick=()=>{if(editorEnd+5<=1560){editorEnd+=5;setTimeInputs()}};
+$('focusTitle').onclick=()=>$('title').focus();$('add').onclick=()=>openEditor();$('dockdate').onclick=()=>{selected=planningDay();render(true)};$('cancel').onclick=()=>close('editOverlay');$('cat').onchange=()=>{chosenColor=data.categories[$('cat').value];$('catdot').style.background=chosenColor;choices()};$('moreIcons').onclick=()=>{showAllIcons=!showAllIcons;choices()};
+let editingOccurrence=null,choiceAction=null;
+function askChoice(title,desc,single,future,futureText){
+  // A recurring-task confirmation is a SECOND sheet. On iOS Safari,
+  // presenting it during keyboard dismissal can leave VisualViewport and
+  // hit-testing out of sync. Finish keyboard dismissal before opening it.
+  const hadKeyboard=dismissEditorKeyboard();
+  $('choiceTitle').textContent=title;
+  $('choiceDesc').textContent=desc;
+  $('choiceSingle').textContent=single;
+  $('choiceFuture').textContent=futureText;
+  $('choiceFuture').className=title.includes('삭제')?'danger':'soft';
+  choiceAction={single:()=>future(false),future:()=>future(true)};
+  if(choiceOpenTimer!==null)clearTimeout(choiceOpenTimer);
+  const editor=$('editOverlay');
+  // Keep the page locked, but do not leave two visible interactive sheets.
+  editor.style.pointerEvents='none';
+  editor.style.visibility='hidden';
+  const show=()=>{
+    choiceOpenTimer=null;
+    if(!editor.classList.contains('open'))return;
+    open('choiceOverlay');
+    updateModalViewport();
+  };
+  // Wait for the iOS keyboard slide-down to complete, not merely blur().
+  choiceOpenTimer=setTimeout(show,hadKeyboard?520:80);
+}
+$('choiceCancel').onclick=()=>{choiceAction=null;close('choiceOverlay')};
+$('choiceSingle').onclick=()=>{const f=choiceAction?.single;choiceAction=null;close('choiceOverlay');f?.()};
+$('choiceFuture').onclick=()=>{const f=choiceAction?.future;choiceAction=null;close('choiceOverlay');f?.()};
+function persistEdit(task,old,scope,day){if(!old){data.tasks.push(task)}else if(old.repeat&&old.repeat!=='none'&&scope==='single'){old.overrides??={};old.overrides[day]={title:task.title,start:task.start,end:task.end,category:task.category,color:task.color,icon:task.icon,note:task.note};if(task.date!==day){old.excluded??=[];if(!old.excluded.includes(day))old.excluded.push(day);data.tasks.push({...task,id:'b'+Date.now()+Math.random(),repeat:'none',repeatUntil:null,done:{},overrides:{},excluded:[]})}}else if(old.repeat&&old.repeat!=='none'&&scope==='future'&&day>old.date){const oldEnd=shiftDay(day,-1);const newTask={...task,id:'b'+Date.now()+Math.random(),date:task.date,done:{},excluded:[],overrides:{}};const oldUntil=old.repeatUntil;if(!newTask.repeatUntil)newTask.repeatUntil=oldUntil;if(oldUntil&&newTask.repeatUntil&&newTask.repeatUntil>oldUntil)newTask.repeatUntil=oldUntil;old.repeatUntil=oldEnd;data.tasks.push(newTask)}else{const index=data.tasks.findIndex(t=>t.id===old.id);if(index>=0)data.tasks[index]={...task,done:old.done,excluded:old.excluded||[],overrides:old.overrides||{}}}selected=task.date;save();close('editOverlay');render(true)}
+$('form').onsubmit=e=>{e.preventDefault();const title=$('title').value.trim(),day=$('date').value;if(!title||!day)return;const start=editorStart,end=editorEnd;if(start<0||end<=start||end>1560)return alert('시작·종료 시간을 확인해 주세요.');const old=editing?data.tasks.find(t=>t.id===editing):null;const task={id:old?.id||'b'+Date.now()+Math.random().toString(36).slice(2),title,date:day,start,end,allDay:false,category:$('cat').value,color:chosenColor,icon:chosenIcon,repeat:$('repeat').value,repeatUntil:$('repeat').value==='none'?null:($('repeatUntil').value||null),note:$('note').value,done:old?.done||{},created:old?.created||Date.now()};if(old&&old.repeat&&old.repeat!=='none'){const d=editingOccurrence||day;askChoice('반복 일정 수정','변경 내용을 어디에 적용할까요?','이 일정만 수정',null,'이 일정부터 앞으로 모두 수정');choiceAction.single=()=>persistEdit(task,old,'single',d);choiceAction.future=()=>persistEdit(task,old,'future',d)}else persistEdit(task,old,'all',day)};
+function requestDelete(t){deleteId=t.__baseId||t.id;const base=data.tasks.find(x=>x.id===deleteId);const day=t.__occDate||selected;if(!base)return;if(base.repeat&&base.repeat!=='none'){askChoice('반복 일정 삭제','선택한 날짜만 지우거나 반복 그룹 전체를 삭제할 수 있어요.','이 일정만 삭제',null,'반복 일정 모두 삭제');choiceAction.single=()=>{base.excluded??=[];if(!base.excluded.includes(day))base.excluded.push(day);if(base.overrides)delete base.overrides[day];save();close('editOverlay');render(false)};choiceAction.future=()=>{if(!confirm('반복된 모든 일정을 삭제할까요?'))return;data.tasks=data.tasks.filter(x=>x.id!==base.id);save();close('editOverlay');render(false)}}else{$('deleteText').textContent=`“${base.title}” 일정을 삭제할까요?`;open('deleteOverlay')}}
+$('delete').onclick=()=>{if(!editing)return;const t=list($('date').value).find(x=>x.id===editing)||data.tasks.find(x=>x.id===editing);requestDelete(t)};
+$('confirmDelete').onclick=()=>{data.tasks=data.tasks.filter(t=>t.id!==deleteId);save();close('deleteOverlay');close('editOverlay');render(false)};
+$('settingsLogo').onclick=()=>open('settingsOverlay');$('catsBtn').onclick=()=>{close('settingsOverlay');renderCats();open('catsOverlay')};
+function renderCats(){const el=$('catlist');el.replaceChildren();const names=Object.keys(data.categories);names.forEach((name,i)=>{const row=document.createElement('div');row.className='catrow';const picker=document.createElement('input');picker.type='color';picker.value=data.categories[name];picker.setAttribute('aria-label',name+' 색상');picker.onchange=()=>{data.categories[name]=picker.value;save();render(false)};const label=document.createElement('span');label.className='catname';label.textContent=name;row.append(picker,label);if(name!=='기타'){const del=document.createElement('button');del.className='deletecat';del.textContent='×';del.setAttribute('aria-label',name+' 삭제');del.onclick=()=>{if(!confirm('“'+name+'” 카테고리를 삭제할까요?'))return;data.tasks.forEach(t=>{if(t.category===name)t.category='기타'});delete data.categories[name];save();renderCats();render(false)};row.append(del)}const move=document.createElement('div');move.className='move';for(const [delta,icon] of [[-1,'▲'],[1,'▼']]){const b=document.createElement('button');b.textContent=icon;b.disabled=i+delta<0||i+delta>=names.length;b.setAttribute('aria-label',name+(delta<0?' 위로':' 아래로'));b.onclick=()=>{const ns=[...Object.keys(data.categories)];[ns[i],ns[i+delta]]=[ns[i+delta],ns[i]];data.categories=Object.fromEntries(ns.map(n=>[n,data.categories[n]]));save();renderCats()};move.append(b)}row.append(move);el.append(row)})}
+$('pickcolor').onclick=()=>$('newcolor').click();$('addcat').onclick=()=>{const name=$('newcat').value.trim();if(!name)return alert('카테고리 이름을 입력해 주세요.');if(data.categories[name])return alert('이미 있는 카테고리예요.');data.categories[name]=$('newcolor').value;$('newcat').value='';save();renderCats()};
+$('backup').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Builday-backup-'+key(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)};
+$('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj||!Array.isArray(obj.tasks))throw Error('invalid');if(!confirm('현재 일정을 백업 데이터로 교체할까요?'))return;data={tasks:obj.tasks,categories:{...CATS,...obj.categories}};save();close('settingsOverlay');render(true);notify('복원 완료')}catch{alert('올바른 Stacto 백업 파일이 아니에요.')}finally{e.target.value=''}};
+// Handle intentional horizontal gestures only in unused timeline space.
+// A non-passive touchmove prevents horizontal overscroll/history navigation
+// in WebKit versions that allow webpages to take ownership of the gesture.
+(function enableBlankSpaceDaySwipe(){
+  let gesture=null;
+  const interactive='.item,.gapline,.nowline,.brandbar,.empty,.dock,.overlay,button,a,input,textarea,select,[role="button"]';
+  function isBlankTarget(target){
+    return target instanceof Element && !target.closest(interactive) &&
+      (!!target.closest('main') || target===document.body || target===document.documentElement);
+  }
+  document.addEventListener('touchstart',e=>{
+    gesture=null;
+    if(e.touches.length!==1 || document.querySelector('.overlay.open') || !isBlankTarget(e.target))return;
+    const t=e.touches[0];
+    const visibleWidth=window.visualViewport?.width||window.innerWidth;
+    if(t.clientX<18 || t.clientX>visibleWidth-18)return;
+    gesture={x:t.clientX,y:t.clientY,lastX:t.clientX,lastY:t.clientY,time:Date.now(),axis:null,cancelled:false};
+  },{passive:true,capture:true});
+  document.addEventListener('touchmove',e=>{
+    const g=gesture;
+    if(!g)return;
+    if(e.touches.length!==1 || document.querySelector('.overlay.open')){gesture=null;return;}
+    const t=e.touches[0];
+    g.lastX=t.clientX;g.lastY=t.clientY;
+    const dx=t.clientX-g.x,dy=t.clientY-g.y;
+    if(!g.axis && (Math.abs(dx)>9 || Math.abs(dy)>9)){
+      g.axis=Math.abs(dx)>Math.abs(dy)*1.25?'horizontal':'vertical';
+    }
+    if(g.axis==='horizontal' && e.cancelable){
+      // Stops the browser's horizontal gesture where WebKit permits it,
+      // while keeping vertical page scrolling untouched.
+      e.preventDefault();
+    }
+  },{passive:false,capture:true});
+  document.addEventListener('touchcancel',()=>{gesture=null},{passive:true});
+  document.addEventListener('touchend',e=>{
+    const g=gesture;
+    gesture=null;
+    if(!g || e.changedTouches.length!==1 || document.querySelector('.overlay.open'))return;
+    const t=e.changedTouches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+    if(Math.abs(dx)<55 || Math.abs(dx)<Math.abs(dy)*1.4 || Date.now()-g.time>1200 || g.axis==='vertical')return;
+    if(e.cancelable)e.preventDefault();
+    selected=shiftDay(selected,dx<0?1:-1);
+    render(true);
+    window.scrollTo({top:0,left:0,behavior:'instant'});
+  },{passive:false,capture:true});
+})();
+render(true);setInterval(()=>{if(!document.querySelector('.overlay.open'))render(false)},60000);
+
+// Garden stays in its own iframe: calendar storage (builday-v3) is untouched.
+// A privacy cover is available on every phone regardless of folding hardware.
+let gardenMode=false;
+let didSeeWideScreen=window.innerWidth>=700;
+let lastWindowWidth=window.innerWidth;
+const gardenView=document.getElementById('gardenView');
+const gardenFrame=document.getElementById('gardenFrame');
+const foldSetting=document.getElementById('gardenFoldAuto');
+try{foldSetting.checked=localStorage.getItem('stacto-garden-fold-auto')==='yes'}catch{}
+foldSetting.addEventListener('change',()=>{try{localStorage.setItem('stacto-garden-fold-auto',foldSetting.checked?'yes':'no')}catch{}});
+function gardenViewportSync(){
+  const vv=window.visualViewport;
+  // Use the layout viewport's full screen height; the child handles its own safe areas.
+  gardenView.style.setProperty('--stacto-garden-height',(window.innerHeight||vv?.height||600)+'px');
+}
+function openGarden(){
+  if(gardenMode)return;
+  if(document.querySelector('.overlay.open'))return;
+  gardenMode=true;
+  gardenViewportSync();
+  document.body.classList.add('garden-active');
+  gardenView.classList.add('is-active');
+  gardenView.setAttribute('aria-hidden','false');
+  if(!gardenFrame.getAttribute('src'))gardenFrame.setAttribute('src',gardenFrame.dataset.src);
+  try{sessionStorage.setItem('stacto-active-view','garden')}catch{}
+}
+function closeGarden(){
+  if(!gardenMode)return;
+  gardenMode=false;
+  gardenView.classList.remove('is-active');
+  gardenView.setAttribute('aria-hidden','true');
+  document.body.classList.remove('garden-active');
+  try{sessionStorage.setItem('stacto-active-view','planner')}catch{}
+  if(typeof render==='function')render(false);
+}
+window.addEventListener('message',e=>{
+  if(e.source!==gardenFrame.contentWindow)return;
+  if(e.data&&e.data.type==='stacto-garden-back')closeGarden();
+});
+function monitorDuoFold(){
+  gardenViewportSync();
+  const w=window.innerWidth;
+  if(!foldSetting.checked){lastWindowWidth=w;return;}
+  // Intentionally conservative: only toggle after seeing the expanded width
+  // in this session. Width alone cannot securely identify a foldable phone.
+  if(w>=700){
+    didSeeWideScreen=true;
+    if(gardenMode&&lastWindowWidth<500)closeGarden();
+  }else if(w<=490&&lastWindowWidth>=700&&didSeeWideScreen){
+    openGarden();
+  }
+  lastWindowWidth=w;
+}
+window.addEventListener('resize',monitorDuoFold,{passive:true});
+window.addEventListener('orientationchange',()=>setTimeout(monitorDuoFold,200),{passive:true});
+window.addEventListener('pageshow',gardenViewportSync,{passive:true});
+gardenViewportSync();
+
+</script></body></html>
